@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>kingCode IDE — مراجعة شاملة وخارطة طريق 2026</title>
+<style>
+:root{
+  --bg:#070e19;--bg2:#0b1524;--panel:#0f1b2d;--panel2:#14233a;--line:#21344e;--line2:#2c4260;
+  --text:#e9eff8;--muted:#a6b5ca;--dim:#7f90a8;
+  --accent:#4da3ff;--accent2:#8ecbff;--good:#3ddc97;--warn:#ffc857;--bad:#ff6b6b;--purple:#b48cff;
+  --p0:#ff6b6b;--p1:#ffb454;--p2:#4da3ff;--p3:#8b9bb4;
+  --r:16px;--shadow:0 20px 55px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.9;
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic","Tahoma",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.45;margin:0}
+p{margin:0 0 12px}
+ul,ol{margin:8px 0 14px;padding-inline-start:22px}
+li{margin:4px 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;direction:ltr;unicode-bidi:embed}
+code{background:#0a1424;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#cfe3ff;white-space:nowrap}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{inset-inline-start:8px}
+#progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--purple));z-index:60}
+.cover{
+  position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 420px at 88% -12%,rgba(77,163,255,.23),transparent 62%),
+    radial-gradient(760px 420px at 4% -4%,rgba(180,140,255,.13),transparent 58%),
+    linear-gradient(180deg,#0b1829,#070e19 82%);
+}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+  background-image:linear-gradient(rgba(120,160,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.07) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 78%)}
+.cover-inner{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:54px 32px 42px}
+.brandline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.bolt{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:22px;
+  background:linear-gradient(145deg,#1b3a5f,#12253a);border:1px solid #2f527e;box-shadow:0 0 0 6px rgba(77,163,255,.06)}
+.brandline b{font-size:19px;letter-spacing:.4px}
+.brandline span{color:var(--dim);font-size:13px}
+h1{font-size:clamp(30px,4.7vw,54px);font-weight:850;letter-spacing:-.6px;margin:0 0 12px}
+.grad{background:linear-gradient(92deg,#fff 10%,#9fd0ff 55%,#b9a2ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:900px;color:#c3d2e6;font-size:clamp(15px,1.6vw,18.5px);line-height:1.95;margin:0 0 24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(20,35,58,.72);color:var(--muted);font-size:12.5px}
+.badge b{color:#dceaff;font-weight:650}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(61,220,151,.12)}
+.dot.warn{background:var(--warn);box-shadow:0 0 0 4px rgba(255,200,87,.12)}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 4px rgba(255,107,107,.12)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1080px}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(20,35,58,.85),rgba(12,22,38,.85))}
+.stat b{display:block;font-size:28px;line-height:1.2;color:#fff;font-weight:800;letter-spacing:-.4px}
+.stat span{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.stat small{display:block;color:var(--muted);font-size:11.5px;margin-top:6px}
+.shell{display:grid;grid-template-columns:274px minmax(0,1fr);gap:38px;max-width:1440px;margin:0 auto;padding:38px 32px 90px}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding:16px;border:1px solid var(--line);
+  border-radius:var(--r);background:rgba(15,27,45,.72);backdrop-filter:blur(10px)}
+.toc h2{font-size:12px;letter-spacing:1.4px;color:var(--dim);margin:2px 6px 10px;font-weight:700}
+.toc a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;color:var(--muted);font-size:13.5px;line-height:1.5;text-decoration:none}
+.toc a:hover{background:rgba(77,163,255,.09);color:#fff}
+.toc a.active{background:rgba(77,163,255,.14);color:#fff}
+.toc .num{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:7px;background:#16253d;color:#9fc4ef;font-size:11px;border:1px solid var(--line2)}
+.toc .sep{height:1px;background:var(--line);margin:10px 4px}
+.toc .meta{color:var(--dim);font-size:11.5px;padding:4px 6px;line-height:1.7}
+main{min-width:0}
+section{scroll-margin-top:20px;margin:0 0 58px}
+.sec-head{display:flex;align-items:flex-start;gap:13px;margin:0 0 8px}
+.sec-num{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;font-weight:800;font-size:15px;
+  background:linear-gradient(150deg,#1b3a5f,#10203a);border:1px solid #2f527e;color:#a9d2ff}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.3px}
+.sec-sub{color:var(--muted);margin:2px 0 22px;max-width:950px;font-size:14.5px}
+h3{font-size:17.5px;font-weight:750;margin:26px 0 10px}
+h4{font-size:14.5px;font-weight:700;margin:16px 0 8px;color:#cfe0f5}
+.card{padding:20px 22px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(20,35,58,.55),rgba(12,22,38,.55));box-shadow:var(--shadow)}
+.card.flat{box-shadow:none;background:rgba(15,27,45,.55)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.note{border-inline-start:3px solid var(--accent);background:rgba(77,163,255,.08);padding:14px 18px;border-radius:0 12px 12px 0;color:#cfe2f8;margin:16px 0}
+.note.warn{border-color:var(--warn);background:rgba(255,200,87,.08);color:#f5e3b8}
+.note.bad{border-color:var(--bad);background:rgba(255,107,107,.08);color:#f7c9c9}
+.note.good{border-color:var(--good);background:rgba(61,220,151,.08);color:#c6f3df}
+.note p:last-child{margin-bottom:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px}
+.kv dt{color:var(--dim)}
+.kv dd{margin:0;color:#d9e6f6}
+.muted{color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
+.scores{display:grid;gap:13px}
+.score{display:grid;grid-template-columns:170px 1fr 54px;gap:14px;align-items:center}
+.score .lbl{font-size:13.5px;color:#d6e3f3}
+.bar{height:9px;background:#152740;border-radius:99px;overflow:hidden;border:1px solid #1d3350}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3b8be6,#8ecbff)}
+.bar i.good{background:linear-gradient(90deg,#25b87c,#5ee3ab)}
+.bar i.warn{background:linear-gradient(90deg,#d9a13a,#ffcf70)}
+.bar i.bad{background:linear-gradient(90deg,#d84c4c,#ff8a8a)}
+.score .val{font-weight:800;text-align:center;color:#fff;font-size:14px}
+.score .val small{color:var(--dim);font-weight:500}
+.strength{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(15,27,45,.6)}
+.strength .ico{font-size:20px;margin-bottom:6px}
+.strength h4{margin:0 0 6px;color:#eaf3ff}
+.strength p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.filters{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;margin:0 0 16px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(9,18,31,.93);backdrop-filter:blur(12px)}
+.filters .spacer{flex:1}
+.fbtn{border:1px solid var(--line2);background:#101f34;color:var(--muted);padding:6px 11px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer}
+.fbtn:hover{border-color:#3d5c83;color:#fff}
+.fbtn[aria-pressed="true"]{background:rgba(77,163,255,.18);border-color:#3d76b5;color:#fff}
+.fbtn.p0[aria-pressed="true"]{background:rgba(255,107,107,.16);border-color:#8f4141;color:#ffd7d7}
+.fbtn.p1[aria-pressed="true"]{background:rgba(255,180,84,.15);border-color:#8a6428;color:#ffe4bd}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid var(--line2);border-radius:10px;background:#0b1727}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:#eaf2ff;font:inherit;font-size:13px;outline:none}
+.search input::placeholder{color:#6f8199}
+select{background:#101f34;border:1px solid var(--line2);color:#dbe8f8;border-radius:9px;padding:6px 9px;font:inherit;font-size:12.5px}
+.count{color:var(--dim);font-size:12px;white-space:nowrap}
+.finding{border:1px solid var(--line);border-radius:13px;background:rgba(15,27,45,.55);margin:0 0 9px;overflow:hidden;border-inline-start:3px solid var(--p3)}
+.finding[data-sev="p0"]{border-inline-start-color:var(--p0)}
+.finding[data-sev="p1"]{border-inline-start-color:var(--p1)}
+.finding[data-sev="p2"]{border-inline-start-color:var(--p2)}
+.finding[hidden]{display:none}
+.finding summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;cursor:pointer;list-style:none}
+.finding summary::-webkit-details-marker{display:none}
+.finding summary:hover{background:rgba(77,163,255,.05)}
+.fid{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#9cc6f5;background:#0b1a2d;border:1px solid var(--line2);padding:2px 7px;border-radius:6px}
+.ftitle{font-weight:700;font-size:14px;color:#eef5ff;flex:1;min-width:180px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;border:1px solid transparent;white-space:nowrap}
+.chip.p0{background:rgba(255,107,107,.14);color:#ffb3b3;border-color:#6d2f2f}
+.chip.p1{background:rgba(255,180,84,.13);color:#ffd49a;border-color:#6f5122}
+.chip.p2{background:rgba(77,163,255,.13);color:#a9d3ff;border-color:#2c4f78}
+.chip.area{background:#12223a;color:#9fb3cc;border-color:var(--line)}
+.chip.eff{background:#101d30;color:#8fa3bd;border-color:var(--line);font-family:ui-monospace,Consolas,monospace}
+.fbody{padding:2px 15px 15px;border-top:1px solid rgba(33,52,78,.65);color:var(--muted);font-size:13.5px}
+.fbody p{margin:10px 0 0}
+.fbody strong{color:#dbe9fa;font-weight:650}
+.fbody code{white-space:normal}
+.empty{display:none;padding:26px;text-align:center;color:var(--dim);border:1px dashed var(--line2);border-radius:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 6px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid rgba(33,52,78,.7);vertical-align:top}
+th{color:#b9cbe2;font-size:12px;letter-spacing:.3px;font-weight:700;background:rgba(17,32,52,.65)}
+tr:hover td{background:rgba(77,163,255,.03)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.tablewrap table{margin:0;min-width:640px}
+.tablewrap th{position:sticky;top:0;z-index:1}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.s-yes{color:var(--good)}.s-part{color:var(--warn)}.s-no{color:#d98c8c}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:2px 7px;border-radius:6px;background:#0b1a2d;border:1px solid var(--line2);color:#93bbe8}
+.timeline{display:flex;height:46px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:8px 0 6px}
+.timeline div{display:flex;align-items:center;justify-content:center;font-size:11px;color:#dcecff;border-inline-end:1px solid rgba(0,0,0,.35);white-space:nowrap;overflow:hidden}
+.timeline div:nth-child(1){background:#7a3434;width:5.6%}
+.timeline div:nth-child(2){background:#7a5a28;width:11.1%}
+.timeline div:nth-child(3){background:#28537d;width:22.2%}
+.timeline div:nth-child(4){background:#3c4e86;width:22.2%}
+.timeline div:nth-child(5){background:#3f356b;width:38.9%}
+.tlegend{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-bottom:22px}
+.phase{border:1px solid var(--line);border-radius:16px;background:rgba(15,27,45,.6);margin:0 0 13px;overflow:hidden}
+.phase-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:rgba(20,35,58,.55);border-bottom:1px solid var(--line)}
+.phase-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#17304d;border:1px solid #2d527c;color:#a9d2ff;font-weight:800}
+.phase-head h3{margin:0;font-size:16px;flex:1}
+.dur{font-size:11.5px;color:#bcd3ec;background:#0e1e33;border:1px solid var(--line2);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.phase-body{padding:6px 18px 16px}
+.phase .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.phase .cols ul{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.phase .cols li{margin:5px 0}
+.exit{background:rgba(61,220,151,.06);border:1px solid rgba(61,220,151,.18);border-radius:11px;padding:10px 13px}
+.exit h4{margin:0 0 6px;color:#bff3dc;font-size:12.5px}
+.exit ul{margin:0;padding-inline-start:18px;font-size:12.5px;color:#bcd9cb}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quad{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(15,27,45,.55);position:relative;overflow:hidden}
+.quad::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--accent)}
+.quad.q1::before{background:var(--bad)}.quad.q2::before{background:var(--warn)}.quad.q3::before{background:var(--p2)}.quad.q4::before{background:var(--p3)}
+.quad h4{margin:0 0 4px;font-size:13.5px}
+.quad .qsub{color:var(--dim);font-size:11.5px;margin-bottom:8px}
+.quad p{margin:0;font-size:12.5px;color:var(--muted)}
+.risk td:first-child{font-weight:650;color:#e2edf9}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(15,27,45,.55)}
+.kpi b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+.kpi span{color:var(--muted);font-size:12.5px}
+.check{display:grid;gap:9px;margin:10px 0 0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(15,27,45,.45);font-size:13px;color:#c9d8ea;cursor:pointer}
+.check input{margin-top:5px;accent-color:#4da3ff}
+pre{background:#08121f;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;direction:ltr;text-align:left;font-size:12.5px;line-height:1.7;margin:10px 0}
+pre code{background:none;border:0;padding:0;color:#cfe6ff;white-space:pre}
+.footer{border-top:1px solid var(--line);padding:26px 0 8px;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.to-top{position:fixed;bottom:22px;inset-inline-start:22px;z-index:20;width:42px;height:42px;border-radius:50%;border:1px solid #31527b;
+  background:rgba(16,31,52,.95);color:#cfe4ff;font-size:17px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.to-top.show{opacity:1;pointer-events:auto}
+.printbtn{border:1px solid #31527b;background:rgba(16,31,52,.9);color:#dcecff;border-radius:10px;padding:8px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.printbtn:hover{border-color:#4d7fb3}
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr;gap:20px;padding:24px 20px 70px}
+  .toc{position:static;max-height:none;display:flex;gap:6px;overflow:auto;padding:10px;border-radius:12px}
+  .toc h2,.toc .sep,.toc .meta{display:none}
+  .toc a{white-space:nowrap;padding:6px 10px;font-size:12px}
+  .toc .num{display:none}
+  .cover-inner{padding:38px 20px 30px}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2,.grid-3,.matrix,.kpis{grid-template-columns:1fr}
+  .phase .cols{grid-template-columns:1fr}
+  .score{grid-template-columns:120px 1fr 48px;gap:9px}
+  .filters{position:static}
+  .printbtn{display:none}
+}
+@media print{
+  :root{--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--line:#d8dee8;--line2:#c9d2df;--text:#111;--muted:#333;--dim:#555}
+  body{background:#fff;color:#111;font-size:11pt;line-height:1.7}
+  #progress,.toc,.filters,.to-top,.printbtn,.cover::after{display:none!important}
+  .shell{display:block;max-width:none;padding:0}
+  .cover{background:#fff;border-bottom:1px solid #ccc}
+  .cover-inner{padding:0 0 18px}
+  h1,.grad{color:#111!important;-webkit-text-fill-color:#111;background:none}
+  .stat,.card,.finding,.phase,.quad,.kpi,.strength,.exit,.note{background:#fff!important;box-shadow:none!important}
+  .finding details>*{display:block}
+  section{margin-bottom:26px;break-inside:auto}
+  .finding,.phase,.strength,.quad,.kpi,.kpi{break-inside:avoid}
+  a{color:#111}
+  .badge{border-color:#ccc;background:#fff;color:#333}
+  .chip,.tag,.badge,.dur{background:#f1f4f8!important;color:#1b2b40!important;border-color:#c7d0dc!important}
+  .chip.p0{color:#8a1f1f!important}.chip.p1{color:#7a4d00!important}.chip.p2{color:#1e4d7a!important}
+  .status.s-yes{color:#1d6b49!important}.status.s-part{color:#8a5a00!important}.status.s-no{color:#8a2b2b!important}
+  .note,.note.warn,.note.bad,.note.good{color:#222!important;background:#f7f9fc!important;border-color:#c7d0dc!important}
+  .bar{background:#e6ebf2!important;border-color:#c7d0dc!important}
+  th{background:#f1f4f8!important;color:#1b2b40!important}
+  td{border-color:#d8dee8!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="brandline">
+      <span class="bolt" aria-hidden="true">⚡</span>
+      <b>kingCode IDE</b>
+      <span>مراجعة هندسية مستقلة · 8 ديسمبر 2026</span>
+    </div>
+    <h1>مراجعة شاملة <span class="grad">وخارطة طريق</span><br>للإصدار 1.6.0</h1>
+    <p class="lede">
+      قراءة كاملة للكود والاختبارات والوثائق، وتشغيل حزمة الفحص الآلي، وتحديد ما يجب إصلاحه وإضافته وتطويره —
+      ثم خطة تنفيذ من خمس مراحل مع معايير قبول قابلة للقياس. الهدف ليس إعادة بناء المشروع، بل إغلاق فجوات المنتج والتوزيع.
+    </p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span> <b>npm test</b> ناجح 153/153</span>
+      <span class="badge"><span class="dot warn"></span> <b>E2E</b> 59 اختبارًا — لم يُشغَّل هنا</span>
+      <span class="badge"><span class="dot bad"></span> <b>النشر</b> غير متحقَّق</span>
+      <span class="badge"><b>0</b> تبعية وقت تشغيل</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="findings">43</b><span>نتيجة مراجعة</span><small>مصنّفة حسب الأولوية والمحور</small></div>
+      <div class="stat"><b data-count="p0">2</b><span>حاجزا إطلاق</span><small>نشر + فقدان بيانات مباشر</small></div>
+      <div class="stat"><b>7</b><span>محاور تقييم</span><small>من المعمارية إلى جاهزية المتاجر</small></div>
+      <div class="stat"><b>90</b><span>يوم عمل</span><small>≈ 18 أسبوعًا تقويميًا</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" aria-label="محتويات التقرير">
+    <h2>المحتويات</h2>
+    <a href="#exec"><span class="num">1</span> الملخص التنفيذي</a>
+    <a href="#method"><span class="num">2</span> المنهجية والنطاق</a>
+    <a href="#score"><span class="num">3</span> بطاقة التقييم</a>
+    <a href="#strengths"><span class="num">4</span> نقاط القوة</a>
+    <a href="#findings"><span class="num">5</span> سجل النتائج</a>
+    <a href="#features"><span class="num">6</span> فجوات الميزات</a>
+    <a href="#matrix"><span class="num">7</span> مصفوفة الأولوية</a>
+    <a href="#roadmap"><span class="num">8</span> خارطة الطريق</a>
+    <a href="#quality"><span class="num">9</span> خطة الجودة والأمان</a>
+    <a href="#risks"><span class="num">10</span> المخاطر</a>
+    <a href="#owner"><span class="num">11</span> ما يحتاجه المالك</a>
+    <a href="#kpis"><span class="num">12</span> مؤشرات النجاح</a>
+    <a href="#appendix"><span class="num">13</span> الملاحق</a>
+    <div class="sep"></div>
+    <div class="meta">أُعدّ بقراءة المصدر وتشغيل <code>npm test</code> على Node 24.22.1. لا يعتمد على تقارير سابقة.</div>
+    <div class="meta"><button class="printbtn" type="button" id="printBtn">🖨 طباعة / PDF</button></div>
+  </aside>
+
+  <main id="main">
+
+    <section id="exec">
+      <div class="sec-head"><span class="sec-num">1</span><h2>الملخص التنفيذي</h2></div>
+      <p class="sec-sub">الحكم العام، والقرارات الثلاثة التي تحدد الأشهر القادمة.</p>
+
+      <div class="card">
+        <p>
+          يقدّم <b>kingCode</b> اليوم محرر أكواد عربيًا RTL يعمل دون إنترنت، بتخزين IndexedDB تفاضلي، ومعاينة معزولة،
+          وجسر محلي يضيف Git وطرفية ووكلاء. البنية والاختبارات أقوى من معظم مشاريع هذه الفئة: 153 فحصًا آليًا ناجحًا،
+          ونموذج أمان واضح، وصفر تبعيات وقت تشغيل. هذه ليست المشكلة.
+        </p>
+        <p>
+          المشكلة أن <b>المنتج لم يُغلق بعد</b>: لا يوجد أصل HTTPS متحقَّق منه، ولا حزم متاجر، ولا دعم TypeScript،
+          ولا بحث شامل عبر الملفات، ولا استيراد/تصدير ZIP، ولا فتح ملفات من النظام. وهناك خطر بيانات حقيقي:
+          فتح التطبيق في تبويبين يعني أن آخر كاتب يفوز، بلا تنبيه ولا نسخة تعارض.
+        </p>
+        <div class="note">
+          <p><b>الحكم:</b> مشروع هندسي ناضج (8/10 في البنية والاختبارات) لكنه منتج غير مكتمل وجاهزية إطلاق منخفضة (3/10).
+          لا يحتاج إعادة كتابة. يحتاج إلى نحو ثلاثة أسابيع ليصبح «قابلًا للنشر بثقة»، وثمانية أسابيع إضافية ليصبح المحرر منافسًا فعلًا.</p>
+        </div>
+        <h3>القرارات الثلاثة المقترحة</h3>
+        <div class="grid-3">
+          <div class="strength"><div class="ico">1</div><h4>الإطلاق أولًا، المتاجر ثانيًا</h4><p>انشر PWA على أصل HTTPS واحد، وتحقق من الترويسات والأوفلاين. لا تبدأ حزم Play/Store قبل ذلك.</p></div>
+          <div class="strength"><div class="ico">2</div><h4>لا CodeMirror 6 الآن</h4><p>أجّل الترحيل إلى المرحلة 4. أضف addons (folding/Emmet) الآن؛ الترحيل مشروع مستقل باختباراته.</p></div>
+          <div class="strength"><div class="ico">3</div><h4>المحرر قبل السوق</h4><p>TypeScript والبحث الشامل وZIP تسبق الإضافات والمزامنة والذكاء الاصطناعي في القيمة لكل ساعة عمل.</p></div>
+        </div>
+      </div>
+
+      <h3>ما لا نفعله في هذه الخطة</h3>
+      <div class="card flat">
+        <div class="grid-2">
+          <ul>
+            <li>لا إعادة كتابة إلى React/Vue ولا تغيير المعمارية.</li>
+            <li>لا سوق إضافات ولا تعاون لحظي قبل وجود خادم ونموذج تهديد.</li>
+            <li>لا مزامنة سحابية قبل المصادقة وتشفير البيانات.</li>
+          </ul>
+          <ul>
+            <li>لا ذكاء اصطناعي داخل المتصفح بمفاتيح مكشوفة؛ عبر خادم وسيط فقط.</li>
+            <li>لا رفع لحدود المشروع قبل قفل التبويبات وإدارة الحصة.</li>
+            <li>لا إصدار جديد بلا اختبار E2E وتحديث CHANGELOG ووسم Git.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="sec-head"><span class="sec-num">2</span><h2>المنهجية والنطاق</h2></div>
+      <p class="sec-sub">ما فُحص فعلًا، وما لم يُفحص، وكيف تُقرأ درجات الخطورة.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">ما فُحص</h3>
+          <ul class="small">
+            <li>جميع وحدات <code>js/</code> الـ17: الحالة، التخزين، المحرر، المعاينة، الملفات، التبويبات، اللوحة، الواجهة، الجسر.</li>
+            <li><code>service-worker.js</code> و<code>index.html</code> و<code>sandbox.html</code> و<code>manifest.json</code> والترويسات.</li>
+            <li><code>bridge/</code>: الخادم، مساحة العمل، Git، GitHub، الطرفية، الوكلاء، MCP، القوالب، والاختبارات.</li>
+            <li><code>tools/</code>: الخادم، الفحص الساكن، الوحدات، E2E، فحص المتجر، الأداء، التحزيم.</li>
+            <li>CI، والوثائق: <code>README</code>، <code>SECURITY_AUDIT</code>، <code>IMPLEMENTATION_PROGRESS</code>، <code>docs/architecture/*</code>، <code>plan.md</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">ما شُغّل وما لم يُشغّل</h3>
+          <table>
+            <tr><th scope="col">الفحص</th><th scope="col">النتيجة</th></tr>
+            <tr><td><code>npm test</code></td><td><span class="status s-yes">153/153 ناجح</span> — 19 ساكن + 27 جسر + 32 + 12 + 8 وحدة + 55 متجر</td></tr>
+            <tr><td><code>npm run test:e2e</code></td><td><span class="status s-part">لم يُشغَّل</span> — يتطلب Playwright ومتصفحاته</td></tr>
+            <tr><td><code>npm run lint</code></td><td><span class="status s-part">لم يُشغَّل</span> — <code>node_modules</code> غير مثبتة</td></tr>
+            <tr><td>نشر حي / أجهزة حقيقية</td><td><span class="status s-no">غير متاح</span> — لا أصل عام ولا أجهزة في هذه البيئة</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h3>درجات الخطورة</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th><th scope="col">معيار التصنيف</th><th scope="col">زمن المعالجة المستهدف</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip p0">P0</span></td><td>حاجز إطلاق</td><td>يمنع النشر/التثبيت، أو يهدد بيانات المستخدم مباشرة</td><td>أيام</td></tr>
+            <tr><td><span class="chip p1">P1</span></td><td>عالية</td><td>فجوة منتج أو أمان ستُفقد بسببها الثقة أو الاستخدام</td><td>أسابيع</td></tr>
+            <tr><td><span class="chip p2">P2</span></td><td>متوسطة</td><td>تحسين ملموس في الجودة أو الاتساق أو التوثيق</td><td>دورة إصدار</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny muted">التقديرات (S/M/L/XL) لمطوّر واحد: S حتى 3 أيام، M حتى أسبوعين، L من 3 إلى 6 أسابيع، XL أكثر من 6 أسابيع. كلها تقديرية وتحتاج مراجعة بعد التنفيذ.</p>
+    </section>
+
+    <section id="score">
+      <div class="sec-head"><span class="sec-num">3</span><h2>بطاقة التقييم</h2></div>
+      <p class="sec-sub">تقييم نسبي (من 10) على سبعة محاور، مبني على الأدلة الواردة في سجل النتائج.</p>
+      <div class="card">
+        <div class="scores">
+          <div class="score"><span class="lbl">المعمارية والتوثيق</span><span class="bar"><i class="good" style="width:80%"></i></span><span class="val">8<small>/10</small></span></div>
+          <div class="score"><span class="lbl">الأمان ونموذج العزل</span><span class="bar"><i class="good" style="width:80%"></i></span><span class="val">8<small>/10</small></span></div>
+          <div class="score"><span class="lbl">الجودة والاختبارات</span><span class="bar"><i class="good" style="width:90%"></i></span><span class="val">9<small>/10</small></span></div>
+          <div class="score"><span class="lbl">تجربة المستخدم</span><span class="bar"><i class="warn" style="width:70%"></i></span><span class="val">7<small>/10</small></span></div>
+          <div class="score"><span class="lbl">اكتمال ميزات المحرر</span><span class="bar"><i class="bad" style="width:50%"></i></span><span class="val">5<small>/10</small></span></div>
+          <div class="score"><span class="lbl">قابلية التوسع</span><span class="bar"><i class="warn" style="width:60%"></i></span><span class="val">6<small>/10</small></span></div>
+          <div class="score"><span class="lbl">جاهزية الإطلاق والمتاجر</span><span class="bar"><i class="bad" style="width:30%"></i></span><span class="val">3<small>/10</small></span></div>
+        </div>
+        <div class="note good" style="margin-bottom:0">
+          <p><b>الخلاصة:</b> الفجوة ليست في الهندسة بل في اكتمال المنتج والتوزيع. الاستثمار في المحرر والتجربة يعطي أعلى عائد الآن،
+          أما إعادة البناء فتعطي أقل عائد وأعلى مخاطرة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="strengths">
+      <div class="sec-head"><span class="sec-num">4</span><h2>نقاط القوة</h2></div>
+      <p class="sec-sub">ما يجب الحفاظ عليه أثناء أي تطوير — هذه ليست مجاملات، بل أصول هندسية موثّقة بالاختبارات.</p>
+      <h3 class="vh">نقاط القوة بالتفصيل</h3>
+      <div class="grid-3">
+        <div class="strength"><div class="ico">🗄️</div><h4>تخزين متين</h4><p>سجل IndexedDB لكل ملف، كتابة تفاضلية، تسلسل للكتابات، ترحيل تلقائي من localStorage، وسجل طوارئ متزامن عند pagehide. مغطى باختبارات وحدة وE2E.</p></div>
+        <div class="strength"><div class="ico">🔒</div><h4>عزل معاينة صارم</h4><p>إطار معتّم الأصل، CSP مستقلة، مصافحة nonce، ومراقبة console عبر postMessage. لا شبكة ولا وصول إلى DOM التطبيق — وهذا مبدأ يجب ألا يُكسر.</p></div>
+        <div class="strength"><div class="ico">🧪</div><h4>اختبارات حقيقية</h4><p>153 فحصًا ناجحًا الآن، و59 اختبار E2E مكتوبة لثلاثة محركات وتُشغَّل في CI (لم تُشغَّل في هذه المراجعة)، مع فحص جاهزية متجر مستقل.</p></div>
+        <div class="strength"><div class="ico">🧱</div><h4>مسار كتابة واحد</h4><p>كل إنشاء/إعادة تسمية/حذف يمر عبر <code>STATE</code>، وكل حفظ عبر <code>STORE</code>، وبناء المستند دالة نقية. هذه هي نقاط التوسع الصحيحة.</p></div>
+        <div class="strength"><div class="ico">🛡️</div><h4>انضباط أمني</h4><p>لا inline scripts في القشرة، لا eval، لا كوكيز، صفر تبعيات وقت تشغيل، وجسر محلي على loopback بمقارنة رمز ثابتة الزمن وقائمة أصول مسموحة.</p></div>
+        <div class="strength"><div class="ico">📚</div><h4>توثيق معماري</h4><p>عشر سجلات قرار (ADR)، threat model، تصنيف حالة صادق لكل ميزة، وتوثيق صريح لِما لم يُختبر. هذا يخفض تكلفة أي مطوّر جديد.</p></div>
+        <div class="strength"><div class="ico">🧩</div><h4>جسر عملي</h4><p>Git وطرفية ووكلاء وMCP وقوالب عبر خادم Node بلا تبعيات، مع فصل صريح بين ما هو متحقق وما هو غير متحقق.</p></div>
+        <div class="strength"><div class="ico">📱</div><h4>تجاوب مقصود</h4><p>تخطيطات مختلفة فعلًا للجوال والآيباد وسطح المكتب، أهداف لمس 44px، واحترام RTL في كل الواجهة — نادر في محررات الويب.</p></div>
+        <div class="strength"><div class="ico">⚡</div><h4>أداء موثّق بالقياس</h4><p><code>docs/engineering/PERFORMANCE.md</code>: إقلاع ≈519ms، صفر مهام طويلة أثناء 20 تعديلًا، و≈20× أقل كتابة لكل تعديل بعد الانتقال إلى IndexedDB.</p></div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="sec-head"><span class="sec-num">5</span><h2>سجل النتائج</h2></div>
+      <p class="sec-sub">
+        <span data-count="findings">43</span> نتيجة مصنّفة، كل واحدة بدليلها وأثرها وتوصيتها. استخدم التصفية أو ابحث بالكلمة المفتاحية.
+      </p>
+
+      <div class="filters" role="group" aria-label="تصفية النتائج">
+        <button class="fbtn" type="button" data-sev-filter="all" aria-pressed="true">الكل</button>
+        <button class="fbtn p0" type="button" data-sev-filter="p0" aria-pressed="false">P0 حاجز إطلاق</button>
+        <button class="fbtn p1" type="button" data-sev-filter="p1" aria-pressed="false">P1 عالية</button>
+        <button class="fbtn" type="button" data-sev-filter="p2" aria-pressed="false">P2 متوسطة</button>
+        <select id="areaFilter" aria-label="تصفية حسب المحور">
+          <option value="all">كل المحاور</option>
+          <option value="release">الإطلاق</option>
+          <option value="data">البيانات</option>
+          <option value="security">الأمان</option>
+          <option value="editor">المحرر</option>
+          <option value="ux">تجربة المستخدم</option>
+          <option value="bridge">الجسر</option>
+          <option value="quality">الجودة</option>
+          <option value="docs">التوثيق</option>
+        </select>
+        <span class="search"><span aria-hidden="true">⌕</span><input id="findInput" type="search" placeholder="ابحث: TypeScript، ZIP، تبويبات…" aria-label="بحث في النتائج"></span>
+        <button class="fbtn" type="button" id="expandAll" data-open="false">توسيع الكل</button>
+        <span class="count" id="visibleCount" aria-live="polite">43 / 43</span>
+      </div>
+      <div class="empty" id="emptyState">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو أعد التصفية إلى «الكل».</div>
+      <p class="tiny muted" style="margin-top:-6px">النتائج P0 مفتوحة افتراضيًا. التصنيفات: S حتى 3 أيام، M حتى أسبوعين، L حتى 6 أسابيع، XL أكثر.</p>
+
+      <h3>الإطلاق والبيانات</h3>
+      <p class="tiny muted" style="margin-top:-2px">R-01 وR-03 حاجزان (P0) لأنهما يمنعان النشر أو يهددان البيانات مباشرة؛ R-02 وR-04 وR-05 عالية (P1) لكنها في صميم الإطلاق والثقة.</p>
+
+      <article class="finding" data-sev="p0" data-area="release" id="R-01">
+        <details open><summary><span class="fid">R-01</span><span class="ftitle">لا يوجد أصل HTTPS عام متحقَّق منه</span><span class="chip p0">P0</span><span class="chip area">الإطلاق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>IMPLEMENTATION_PROGRESS.md</code> يصنّف «Public deployment» بأنه Blocked، و<code>README</code> يذكر أن <code>kingcode-ide.vercel.app</code> غير متاح ولا يظهر في حساب Vercel. لا يوجد <code>/.well-known/assetlinks.json</code> حقيقي.</p><p><strong>الأثر:</strong> بلا HTTPS لا تثبيت PWA، ولا تحقق من الترويسات، ولا روابط خصوصية للمتاجر، ولا TWA/asset links. كل ما بعده معطّل.</p><p><strong>التوصية:</strong> انشر جذر المستودع على مضيف يرسل الترويسات (Vercel/Netlify/Cloudflare Pages)، ثم نفّذ فحوص <code>docs/security/HOSTING_HEADERS.md</code> بـ <code>curl -I</code> وسجّل النتيجة. ثبّت النطاق قبل أي متجر.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="release" id="R-02">
+        <details open><summary><span class="fid">R-02</span><span class="ftitle">المعاينة دون إنترنت تعتمد على ترويسة المضيف وعلى عرض مسبق</span><span class="chip p1">P1</span><span class="chip area">الإطلاق</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>SECURITY_AUDIT.md</code> البند F-02؛ <code>js/preview.js:79</code> يبني رابط <code>sandbox.html?v=...&amp;s=...</code> ليعتمد على ذاكرة HTTP. الإصلاح مشروط بترويسة <code>Cache-Control</code> من المضيف وبأن تكون المعاينة عُرضت مرة متصلة.</p><p><strong>الأثر:</strong> وعد «يعمل دون إنترنت» لا يشمل المعاينة على مضيفين لا يرسلون الترويسة (مثل GitHub Pages)، وسلوك Firefox/WebKit غير محقَّق محليًا.</p><p><strong>التوصية:</strong> تحقّق على المضيف الحقيقي في المرحلة 1. إن لم يتحقق، فإما مسار Service Worker مخصص لصفحة المعاينة، أو رسالة حالة صريحة داخل التطبيق بدل فشل صامت. لا تُضعف CSP القشرة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p0" data-area="data" id="R-03">
+        <details open><summary><span class="fid">R-03</span><span class="ftitle">تعدد التبويبات: آخر كاتب يفوز بلا تنبيه</span><span class="chip p0">P0</span><span class="chip area">البيانات</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>docs/architecture/DECISIONS.md</code> ADR-2 يقرّ صراحةً بأن التخزين «last-writer-wins» عند فتح نافذتين، ولا يوجد <code>BroadcastChannel</code> أو قفل ملف.</p><p><strong>الأثر:</strong> مستخدم يفتح تبويبين (سلوك شائع) قد يفقد تعديلات كاملة دون أي إشارة. هذا أخطر عيب بيانات في المنتج.</p><p><strong>التوصية:</strong> قناة <code>BroadcastChannel</code> لبث تغييرات الملفات، قفل تحرير لكل ملف، ونسخ تعارض باسم <code>name (conflict).ext</code> عند الاكتشاف. اختبار E2E بسياقين متوازيين.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="data" id="R-04">
+        <details open><summary><span class="fid">R-04</span><span class="ftitle">لا شاشة فشل عند تعذّر الإقلاع أو التخزين</span><span class="chip p1">P1</span><span class="chip area">البيانات</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/app.js:138</code> يلتقط خطأ الإقلاع بـ <code>console.error</code> فقط. لا واجهة بديلة ولا تصدير طارئ ولا وضع آمن. (فشل IndexedDB وحده ليس كارثيًا: <code>js/storage.js:24-34</code> يعود إلى localStorage، لكن خطأ وحدة أو رفض إقلاع غير معالج يترك التطبيق غير مهيأ بلا رسالة.)</p><p><strong>الأثر:</strong> المستخدم يرى واجهة ناقصة أو متجمدة بلا تفسير ولا مخرج، ويظن أن بياناته ضاعت.</p><p><strong>التوصية:</strong> Error Boundary أعلى الإقلاع: رسالة عربية، زر إعادة محاولة، تنزيل المشروع كـJSON، وتشخيص قابل للنسخ. اختبر بخطأ مصطنع في وحدة وبحجب IndexedDB.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="data" id="R-05">
+        <details open><summary><span class="fid">R-05</span><span class="ftitle">حدود المشروع منخفضة وتفاجئ المستخدم</span><span class="chip p1">P1</span><span class="chip area">البيانات</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/config.js:26-28</code>: 60 ملفًا، 2,000,000 حرف للملف، عمق 8. الاحتياطي <code>localStorage</code> بسقف ≈5MB.</p><p><strong>الأثر:</strong> مشروع ويب عادي قد يتجاوز 60 ملفًا بسهولة. الرفض يأتي عند الإنشاء؛ التصدير اليدوي متاح لكن لا تنبيه مسبق ولا مؤشر حصة، فقد يكتشف المستخدم الحد متأخرًا.</p><p><strong>التوصية:</strong> ارفع الحد إلى 300 ملف تدريجيًا مع قائمة ملفات افتراضية، أضف مؤشر حصة عبر <code>navigator.storage.estimate()</code>، وتنبيهًا عند 80%، وصدّر ZIP تلقائيًا قبل الرفض.</p></div>
+        </details>
+      </article>
+
+      <h3>P1 — الأمان والجودة والبنية</h3>
+
+      <article class="finding" data-sev="p1" data-area="quality" id="R-06">
+        <details><summary><span class="fid">R-06</span><span class="ftitle">إصدار Service Worker وقائمة الأصول يدويان</span><span class="chip p1">P1</span><span class="chip area">الجودة</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>service-worker.js:7</code> رقم إصدار مكتوب يدويًا، و<code>:12</code> قائمة precache مكتوبة يدويًا. فحص <code>ci-smoke</code> يقارن الإصدار بـ<code>config.js</code>، لكنه لا يضمن شمول كل أصل جديد.</p><p><strong>الأثر:</strong> نسيان رفع الرقم = كاش قديم يخدم ملفات قديمة؛ نسيان أصل = أوفلاين ناقص يظهر فقط عند انقطاع الشبكة.</p><p><strong>التوصية:</strong> توليد القائمة والرقم من قائمة ملفات/بصمة في سكربت إصدار، واختبار يتحقق أن كل ملفات <code>js/</code> و<code>css/</code> المشحونة موجودة في precache.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="security" id="R-07">
+        <details><summary><span class="fid">R-07</span><span class="ftitle">الجسر بلا حدّ معدل للطلبات ولا دوران للرمز</span><span class="chip p1">P1</span><span class="chip area">الأمان</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>bridge/server.js:52-56</code> يتحقق من الرمز بمقارنة ثابتة الزمن، لكن لا يوجد حد لمحاولات المصادقة ولا انتهاء صلاحية للرمز ولا تدوير. الرمز يُحفظ في <code>sessionStorage</code> افتراضيًا، ويمكن حفظه في <code>localStorage</code> بموافقة المستخدم.</p><p><strong>الأثر:</strong> أي عملية محلية تستطيع محاولة تخمين غير محدودة (النافذة ضيقة لكنها قائمة)، والرمز المسروق يظل صالحًا إلى الأبد.</p><p><strong>التوصية:</strong> حدّ محاولات مع تأخير تصاعدي، أمر <code>rotate-token</code>، خيار صلاحية (24 ساعة/دائم)، وتسجيل المحاولات الفاشلة في سجل التدقيق.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="bridge" id="R-08">
+        <details><summary><span class="fid">R-08</span><span class="ftitle">الطرفية نصية فقط وWindows بلا ConPTY</span><span class="chip p1">P1</span><span class="chip area">الجسر</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>docs/architecture/BRIDGE.md</code>: PTY حقيقي على Linux ومُختبر، macOS غير مُختبر، Windows ConPTY «NOT IMPLEMENTED» (أنابيب فقط)، والواجهة تعرض نصًا لا محاكي xterm.</p><p><strong>الأثر:</strong> الطرفية غير صالحة للاستخدام اليومي (لا ألوان، لا مؤشر، لا TUI، لا resize حقيقي على Windows).</p><p><strong>التوصية:</strong> xterm.js في الواجهة، ودعم ConPTY عبر حزمة أصلية أو helper، واختبار على Windows حقيقي. هذا عمل مستقل عن المحرر.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="bridge" id="R-09">
+        <details><summary><span class="fid">R-09</span><span class="ftitle">مسارات GitHub والوكلاء غير متحقَّقة حيًّا</span><span class="chip p1">P1</span><span class="chip area">الجسر</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>BRIDGE.md</code>: GitHub اختُبر مقابل mock فقط، OAuth التفاعلي غير منفّذ؛ OpenCode وClaude Code اختُبرا مقابل CLI وهمي، وOpenCode غير مثبّت أصلًا في بيئة التطوير.</p><p><strong>الأثر:</strong> المستخدم قد يواجه أعلامًا أو تدفقات مختلفة عن الواقع. «مُنفَّذ» هنا لا يعني «يعمل».</p><p><strong>التوصية:</strong> سيناريو smoke حقيقي لكل وكيل بإصدار مثبّت، وOAuth PKCE لتطبيق GitHub، وتوثيق الفرق بين ما اختُبر وما لم يُختبر داخل الواجهة نفسها.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="quality" id="R-10">
+        <details><summary><span class="fid">R-10</span><span class="ftitle">CodeMirror 5 في وضع الصيانة</span><span class="chip p1">P1</span><span class="chip area">الجودة</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>DECISIONS.md</code> ADR-5 يعترف بأن CM5 في maintenance mode وبأن الإصدار داخل الحزمة غير متحقق مستقلًا.</p><p><strong>الأثر:</strong> لا إصلاحات أمنية مستقبلية مضمونة، ولا دعم لغات حديثة جيد (TS/JSX)، وصعوبة إضافة LSP أو تلوين دلالي.</p><p><strong>التوصية:</strong> لا تبدأ الآن، لكن اجعلها المرحلة 4 كمشروع مستقل: CM6 + بناء bundle، مع تشغيل كامل لاختبارات E2E كبوابة. أضف folding وEmmet على CM5 في الأثناء.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="quality" id="R-11">
+        <details><summary><span class="fid">R-11</span><span class="ftitle">بنية globals بلا وحدات ES</span><span class="chip p1">P1</span><span class="chip area">الجودة</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> 17 ملفًا في <code>js/</code> تعتمد على متغيرات عالمية وترتيب تحميل، و<code>DECISIONS.md</code> ADR-4 يؤجل الترحيل. ESLint يعوّض جزئيًا، لكن حدود الوحدات غير معبّرة.</p><p><strong>الأثر:</strong> كل ميزة جديدة تزيد التشابك، ويصعب اختبار الوحدات في Node بلا DOM، ويصعب تقسيم التحميل.</p><p><strong>التوصية:</strong> حوّل الأوراق أولًا (<code>utils</code>، <code>storage</code>، <code>preview-builder</code>) إلى ESM مع الحفاظ على الاختبارات، ثم انتقل تدريجيًا. لا تفعلها دفعة واحدة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="quality" id="R-12">
+        <details><summary><span class="fid">R-12</span><span class="ftitle">إمكانية الوصول غير مقاسة آليًا</span><span class="chip p1">P1</span><span class="chip area">الجودة</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>IMPLEMENTATION_PROGRESS.md</code> يذكر أن التباين وقارئات الشاشة «not measured»، والاختبارات تغطي البنية وARIA فقط. لا axe ولا تباين آلي ولا قارئ شاشة حقيقي.</p><p><strong>الأثر:</strong> ادعاء إمكانية وصول غير مثبت، وخطر مشاكل حقيقية في تركيبة RTL والوضع الفاتح ولوحات الـHub.</p><p><strong>التوصية:</strong> أضف axe-core إلى E2E على الصفحة الرئيسية والـHub، وفحص تباين للتوكنات في الوضعين، وسيناريو قارئ شاشة يدوي (NVDA/VoiceOver) موثّق.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="quality" id="R-13">
+        <details><summary><span class="fid">R-13</span><span class="ftitle">لا تدويل: الواجهة عربية فقط</span><span class="chip p1">P1</span><span class="chip area">الجودة</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> النصوص العربية مضمّنة مباشرة في <code>index.html</code> و<code>js/ui.js</code> و<code>js/files.js</code> و<code>js/hub.js</code>؛ لا كتالوج نصوص ولا تبديل لغة ولا اتجاه ديناميكي.</p><p><strong>الأثر:</strong> يحدّ الانتشار خارج الجمهور العربي، ويجعل أي مراجعة لغوية عملية بحث واستبدال هشة.</p><p><strong>التوصية:</strong> كتالوج مفاتيح بسيط (كائن واحد لكل لغة) + تبديل في الإعدادات + اختبار يمنع النصوص الجديدة خارج الكتالوج. العربية تبقى الافتراضية.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="security" id="R-14">
+        <details><summary><span class="fid">R-14</span><span class="ftitle">CSP تسمح بالأنماط المضمّنة</span><span class="chip p1">P1</span><span class="chip area">الأمان</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>index.html:9</code> يتضمن <code>style-src 'self' 'unsafe-inline'</code>؛ <code>SECURITY_AUDIT.md</code> F-06 يصنّفها «Accepted residual».</p><p><strong>الأثر:</strong> توسيع سطح حقن الأنماط إذا وُجد أي إدخال غير موثوق يُكتب في <code>style</code>. السكربتات محمية بالفعل، والخطر منخفض لكنه مقبول لا مُصلح.</p><p><strong>التوصية:</strong> أزل السماح تدريجيًا: انقل الأنماط الديناميكية إلى أصناف/CSS variables معرّفة، ثم <code>style-src 'self'</code> فقط. اختبر الوضعين والجوال.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="security" id="R-15">
+        <details><summary><span class="fid">R-15</span><span class="ftitle">بيانات المشروع غير مشفّرة ومشتركة بين صفحات الأصل</span><span class="chip p1">P1</span><span class="chip area">الأمان</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>SECURITY_AUDIT.md</code> F-07: IndexedDB غير مشفّر ويُشارَك بين كل صفحات الأصل نفسه (حتى لو استضاف المستخدم أشياء أخرى).</p><p><strong>الأثر:</strong> أي سكربت على الأصل نفسه يستطيع قراءة المشروع. الخطر منخفض على أصل مخصص، ومرتفع على نطاق مشترك أو استضافة مجانية.</p><p><strong>التوصية:</strong> وثّق «استخدم أصلًا مخصصًا» بوضوح، وأضف خيار تشفير بكلمة مرور (WebCrypto + مشتق مفتاح) للمشاريع الحساسة، مع تحذير فقدان كلمة المرور.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="security" id="R-16">
+        <details><summary><span class="fid">R-16</span><span class="ftitle">نظام الإضافات محدود بلا حارس موارد أو توقيع</span><span class="chip p1">P1</span><span class="chip area">الأمان</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>BRIDGE.md</code>: أربع واجهات فقط (<code>ui.notify</code>، <code>commands.register</code>، <code>files.read/write</code>)، و<code>ADR-10</code> يقرّ بغياب watchdog وبتوقيع/سوق.</p><p><strong>الأثر:</strong> الإضافات قد تستهلك المعالج في إطارها بلا حد، ولا توجد سلسلة ثقة أو إبطال. لا يمكن فتح سوق بهذا النموذج.</p><p><strong>التوصية:</strong> watchdog زمني + حد ذاكرة تقريبي + تعليق تلقائي، ثم توقيع الإضافات ومراجعة قبل أي سوق. لا تفتح السوق قبل ذلك.</p></div>
+        </details>
+      </article>
+
+      <h3>فجوات الميزات الأساسية</h3>
+
+      <article class="finding" data-sev="p1" data-area="editor" id="R-17">
+        <details><summary><span class="fid">R-17</span><span class="ftitle">دعم اللغات ناقص: لا TypeScript ولا JSX</span><span class="chip p1">P1</span><span class="chip area">المحرر</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> خريطة <code>KC.LANGS</code> في <code>js/config.js</code> تغطي HTML/CSS/JS/JSON/MD/Python/SQL/YAML/XML/SVG/نص فقط. لا TS/TSX/JSX، ولا Vue/Svelte، ولا Bash/Dockerfile/.env/Go/Rust/Java/C/PHP/Ruby/SCSS/LESS/TOML.</p><p><strong>الأثر:</strong> لا يستطيع مطوّر ويب حديث فتح مشروعه الأساسي. هذه أكبر فجوة وظيفية أمام محرر «احترافي».</p><p><strong>التوصية:</strong> أضف modes لـTS/TSX/JSX أولًا (وأكمل التحليل داخل ملفات .tsx)، ثم حزمة لغات شائعة مع أيقونات وألوان. اختبر كلًا منها بملف نموذجي وتلوين فعلي.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="editor" id="R-18">
+        <details><summary><span class="fid">R-18</span><span class="ftitle">لا بحث شامل ولا استبدال عبر كل الملفات</span><span class="chip p1">P1</span><span class="chip area">المحرر</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/palette.js:45-62</code> يبحث في أسماء الملفات وعناوين الأوامر فقط، والبحث والاستبدال في CodeMirror داخل الملف الحالي فقط.</p><p><strong>الأثر:</strong> إعادة تسمية دالة أو تغيير نص عبر مشروع من 30 ملفًا تصبح عملية يدوية خطرة.</p><p><strong>التوصية:</strong> لوحة «بحث في المشروع» بنتائج مجمّعة بالملف والسطر، مع استبدال واحد/الكل، واستثناءات، وفتح النتيجة عند السطر. اختبرها على مشروع 300 ملف.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="editor" id="R-19">
+        <details><summary><span class="fid">R-19</span><span class="ftitle">لا استيراد/تصدير ZIP للمشروع</span><span class="chip p1">P1</span><span class="chip area">المحرر</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/files.js:195,202,250</code>: تصدير JSON مسطح وHTML مستقل واستيراد JSON فقط. لا ZIP.</p><p><strong>الأثر:</strong> النقل الحالي عبر JSON مسطح أو HTML فقط؛ لا ZIP قياسي يحفظ الشجرة والمجلدات، ولا نسخة احتياطية مألوفة للمستخدم.</p><p><strong>التوصية:</strong> ZIP بلا تبعيات (كاتب/قارئ store-only) يحفظ المسارات، مع تجاهل الملفات الثنائية أو رفضها بوضوح. اختبر جولة كاملة export→import.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="editor" id="R-20">
+        <details><summary><span class="fid">R-20</span><span class="ftitle">لا فتح ملفات من النظام ولا سحب وإفلات</span><span class="chip p1">P1</span><span class="chip area">المحرر</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> لا وجود لـ<code>file_handlers</code> أو <code>launchQueue</code> أو <code>share_target</code> في <code>manifest.json</code>، ولا أحداث <code>dragover/drop</code> في الكود (بحث بصفر نتائج).</p><p><strong>الأثر:</strong> التطبيق المثبّت لا يظهر كخيار «فتح باستخدام»، ولا يمكن إسقاط ملف عليه — وهما متوقعان من أي محرر.</p><p><strong>التوصية:</strong> أضف <code>file_handlers</code> + <code>launchQueue</code> لفتح الملفات، ومنطقة إفلات كاملة الشاشة، و<code>share_target</code> لاستقبال النصوص. اختبر على Chromium مثبّت.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="ux" id="R-21">
+        <details><summary><span class="fid">R-21</span><span class="ftitle">لوحة أوامر بدائية وأوامر أساسية مفقودة</span><span class="chip p1">P1</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> المطابقة في <code>palette.js</code> هي <code>includes</code> حرفي بلا ترتيب صلة أو fuzzy. قائمة <code>js/commands.js</code> لا تتضمن تصدير JSON، استيراد، إغلاق الآخرين، إعادة فتح مغلق، تنسيق، أو حفظ باسم.</p><p><strong>الأثر:</strong> بعض المهام متاحة في الواجهة (استيراد/تصدير JSON في الإعدادات مثلًا) لكنها غير قابلة للتنفيذ من اللوحة، والبحث لا يسامح الأخطاء الإملائية أو الأسماء المختصرة.</p><p><strong>التوصية:</strong> ترتيب fuzzy + أنماط <code>&gt;</code> للأوامر و<code>@</code> للرموز، وسجل أوامر حديث، وربط كل عملية موجودة في الواجهة بأمر قابل للتنفيذ.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="ux" id="R-22">
+        <details><summary><span class="fid">R-22</span><span class="ftitle">تبويبات بلا إعادة ترتيب أو إدارة متقدمة</span><span class="chip p1">P1</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/tabs.js:60</code> يعيد بناء الشريط بترتيب ثابت؛ لا drag-and-drop، ولا «إغلاق الآخرين»، ولا «إعادة فتح مغلق»، ولا قائمة سياق.</p><p><strong>الأثر:</strong> مع 12 تبويبًا، يصبح ترتيب السياق فوضويًا ويقلل الإنتاجية في المشاريع الكبيرة.</p><p><strong>التوصية:</strong> Pointer Events لإعادة الترتيب، مكدس «مغلق مؤخرًا»، قائمة سياق (إغلاق/إغلاق الآخرين/نسخ المسار)، واختصار إعادة الفتح.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="ux" id="R-23">
+        <details><summary><span class="fid">R-23</span><span class="ftitle">شجرة الملفات تفتقد اختصارات التحرير والسحب</span><span class="chip p2">P2</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/list.js:207-236</code> ينفّذ فعليًا ↑/↓ وHome/End وEnter/Space وتوسيع/طي بالأسهم حسب RTL. الناقص هو F2 لإعادة التسمية، Delete للحذف، سحب ملف إلى مجلد، وقائمة سياق بالنقر الأيمن/الضغط المطوّل.</p><p><strong>الأثر:</strong> تنقّل الشجرة الأساسي يعمل، لكن إعادة التنظيم السريعة تتطلب فتح حوارات متعددة، والمستخدم المعتاد على VS Code يفقد اختصارات أساسية.</p><p><strong>التوصية:</strong> أضف F2/Delete وقائمة سياق وسحبًا داخليًا مع مؤشر هدف، مع الحفاظ على تنقل الأسهم الحالي واختباره كما هو (لا تُعد بناءه).</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="ux" id="R-24">
+        <details><summary><span class="fid">R-24</span><span class="ftitle">إعدادات محدودة بلا تصدير/استعادة</span><span class="chip p1">P1</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/ui.js:352</code> و<code>index.html:175-206</code>: ثيم، وضع، حجم خط، tab size، wrap، أرقام أسطر، حفظ تلقائي، معاينة تلقائية فقط. لا اختيار خط، لا مفتاح اختصار، لا إعادة تعيين، لا تصدير إعدادات.</p><p><strong>الأثر:</strong> المستخدم المتقدم لا يستطيع مطابقة بيئته، وفقدان الإعدادات يعني إعادة ضبط يدوية.</p><p><strong>التوصية:</strong> إضافة الخط وحجمه، خريطة مفاتيح، خيارات المحرر (إغلاق أقواس، إكمال)، إعادة تعيين، وتصدير/استيراد JSON للإعدادات.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="ux" id="R-25">
+        <details><summary><span class="fid">R-25</span><span class="ftitle">الكونسول بلا تصفية أو بحث أو نسخ أو تصدير</span><span class="chip p1">P1</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/ui.js:276</code> يضيف الأسطر فقط؛ <code>index.html:130</code> عنصر سجل واحد. لا تصفية حسب المستوى، ولا بحث، ولا نسخ الكل، ولا عدّاد أخطاء.</p><p><strong>الأثر:</strong> مع 200 سطر، يصبح العثور على خطأ واحد بطيئًا، ولا توجد إشارة سريعة لوجود أخطاء بعد كل تحديث.</p><p><strong>التوصية:</strong> شرائح levels + بحث + نسخ/تنزيل + عدّاد أخطاء في رأس المعاينة + بقاء السجل عند التحديث إن أمكن.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="ux" id="R-26">
+        <details><summary><span class="fid">R-26</span><span class="ftitle">لا معاينة بأحجام أجهزة</span><span class="chip p1">P1</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> رأس المعاينة في <code>index.html</code> يحتوي تحديثًا وكونسولًا وتصديرًا وإغلاقًا فقط؛ لا قائمة أحجام أو تدوير أو تكبير.</p><p><strong>الأثر:</strong> مطوّر الواجهات لا يستطيع اختبار استجابة صفحته داخل kingCode، وهو سبب مباشر لفتح DevTools خارجية.</p><p><strong>التوصية:</strong> قائمة أحجام (360×640، 768×1024، 1280×800) + تدوير + تحكم في التكبير، مع إعادة ضبط. لا تغيّر عزل المعاينة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="editor" id="R-27">
+        <details><summary><span class="fid">R-27</span><span class="ftitle">قوالب المشاريع متاحة فقط عبر الجسر</span><span class="chip p1">P1</span><span class="chip area">المحرر</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> القوالب موجودة في <code>bridge/lib/templates.js</code> وتُدار من لوحة الـHub، أي أنها تتطلب Node وخادمًا محليًا.</p><p><strong>الأثر:</strong> مستخدم الجوال/PWA لا يمكنه البدء من قالب؛ يبقى أمام المشروع الافتراضي فقط.</p><p><strong>التوصية:</strong> قوالب محلية JavaScript (HTML/CSS/JS، صفحة هبوط، لعبة، مدونة) تُنشئ الملفات عبر <code>STATE</code> بلا شبكة، مع معاينة مصغّرة — تعمل في كل المنصات.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="data" id="R-28">
+        <details><summary><span class="fid">R-28</span><span class="ftitle">لا سلة محذوفات ولا تاريخ نسخ داخل التطبيق</span><span class="chip p1">P1</span><span class="chip area">البيانات</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> حذف الملف/المجلد في <code>js/files.js</code> نهائي بعد تأكيد، ولا توجد سلة في <code>STATE</code>/<code>STORE</code>. «السلة» موجودة فقط لملفات مساحة عمل الجسر على القرص.</p><p><strong>الأثر:</strong> حذف خاطئ = فقدان دائم، ما لم يكن لدى المستخدم نسخة JSON قديمة.</p><p><strong>التوصية:</strong> سلة داخلية (سجل محذوفات مع وقت واستعادة/إفراغ) + لقطات اختيارية عند الحفظ اليدوي بسقف حصة واضح.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="data" id="R-29">
+        <details><summary><span class="fid">R-29</span><span class="ftitle">مشروع واحد فقط في كل مثبّت</span><span class="chip p1">P1</span><span class="chip area">البيانات</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>js/state.js</code> يحمل <code>files</code> و<code>tabs</code> و<code>folders</code> واحدة؛ لا كيان «project» ولا قائمة مشاريع في <code>STORE</code>.</p><p><strong>الأثر:</strong> لا يمكن الاحتفاظ بمشروعين (تجربة/عميل) دون تصدير واستبدال كامل. هذا حد منتج لا مجرد ميزة.</p><p><strong>التوصية:</strong> إضافة طبقة «مشاريع» حول السجل الحالي (meta جديد + مفاتيح بادئة)، مع واجهة فتح/إنشاء/إعادة تسمية/حذف، وترحيل المشروع الحالي إلى «مشروعي الأول».</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="data" id="R-30">
+        <details><summary><span class="fid">R-30</span><span class="ftitle">لا حسابات ولا مزامنة ولا تعاون</span><span class="chip p1">P1</span><span class="chip area">البيانات</span><span class="chip eff">XL</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>MULTI_PLATFORM_STRATEGY.md</code> §8.2: المزامنة والتعاون «Not Implemented»، وتحتاج خادمًا ومصادقة وتشفيرًا.</p><p><strong>الأثر:</strong> لا مزامنة تلقائية ولا تعاون؛ الانتقال بين الأجهزة يدوي عبر JSON، وهو ما لا تتوقعه الفرق.</p><p><strong>التوصية:</strong> لا تبدأ قبل المصادقة وتشفير E2E. ابدأ بمزامنة اختيارية «ملف بملف» بـLWW + نسخ تعارض، ثم شارك رابط قراءة فقط. اجعلها اختيارية ومطفأة افتراضيًا.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="bridge" id="R-31">
+        <details><summary><span class="fid">R-31</span><span class="ftitle">الذكاء الاصطناعي يتطلب جسرًا محليًا وCLI خارجيًا</span><span class="chip p1">P1</span><span class="chip area">الجسر</span><span class="chip eff">L</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> الوكلاء يُشغّلون OpenCode/Claude Code من <code>bridge/lib/agents.js</code>؛ لا مساعد داخل التطبيق، ولا خادم وسيط، ولا مفاتيح في العميل (وهذا صحيح أمنيًا).</p><p><strong>الأثر:</strong> غالبية مستخدمي PWA/الجوال لا يمكنهم استخدام أي ميزة ذكاء اصطناعي.</p><p><strong>التوصية:</strong> خادم وسيط اختياري بمفاتيح المالك + طبقة أدوات محدودة بـ<code>Commands/STATE</code> + موافقة صريحة على الكتابة. لا تُشحن مفاتيح في المتصفح أبدًا.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p1" data-area="security" id="R-32">
+        <details><summary><span class="fid">R-32</span><span class="ftitle">المعاينة بلا شبكة تمنع مشاريع CDN وfetch</span><span class="chip p1">P1</span><span class="chip area">الأمان</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>ADR-3</code> و<code>sandbox.html</code>: CSP المعاينة <code>default-src 'none'</code> عمدًا؛ لا صور/خطوط/سكربتات خارجية ولا <code>fetch</code>.</p><p><strong>الأثر:</strong> مشاريع تعتمد على مكتبة CDN أو API لا تُعرض، فيبدو المحرر «معطلًا» رغم أن السلوك مقصود.</p><p><strong>التوصية:</strong> لا تفتح الشبكة افتراضيًا. قدّم خيار «معاينة مع شبكة» لكل مشروع بعد تحذير ونموذج تهديد، مع قائمة نطاقات مسموحة وإمكانية إلغاء فوري. بديل أخف: استيراد مكتبات CDN إلى ملفات محلية.</p></div>
+        </details>
+      </article>
+
+      <h3>P2 — التوثيق والاتساق وتجربة الاستخدام</h3>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-33">
+        <details><summary><span class="fid">R-33</span><span class="ftitle">README يعلن إصدارًا قديمًا (1.5.1) والمشروع 1.6.0</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>README.md:5</code> «الإصدار 1.5.1»، و<code>:96</code> «Service Worker نسخة kingcode-v1.5.1»، بينما <code>package.json</code> و<code>js/config.js</code> و<code>service-worker.js:7</code> عند 1.6.0.</p><p><strong>الأثر:</strong> أول ما يراه المستخدم/المساهم معلومة خاطئة، ويعطي انطباعًا بعدم الصيانة.</p><p><strong>التوصية:</strong> اجعل الإصدار مصدره <code>package.json</code> في الوثائق، وأضف فحص CI يرفض README يحتوي رقمًا مخالفًا.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-34">
+        <details><summary><span class="fid">R-34</span><span class="ftitle">جدول «غير منفَّذ» في README يناقض قسم الجسر</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>README.md:9</code> يسرد «طرفية، Git/GitHub، مساعد ذكاء اصطناعي، وكلاء» كغير منفَّذ، ثم يقدّم القسم التالي «King Bridge &amp; Dev Hub (v1.6.0)» هذه الميزات نفسها كمنفَّذة عبر الجسر.</p><p><strong>الأثر:</strong> تشويش حقيقي في تقييم المنتج، وسؤال متكرر: هل الطرفية موجودة أم لا؟</p><p><strong>التوصية:</strong> استبدل الجدول بجدول حالة واحد يفرّق: «داخل المتصفح» / «عبر الجسر المحلي» / «غير موجود»، مع روابط للأدلة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-35">
+        <details><summary><span class="fid">R-35</span><span class="ftitle">وثائق CI ما زالت تقول npm install و«لا يوجد lockfile»</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>SECURITY_AUDIT.md:20</code> و<code>IMPLEMENTATION_PROGRESS.md:37,59</code> و<code>DECISIONS.md:47</code> تذكر <code>npm install</code> وغياب lockfile، بينما <code>package-lock.json</code> موجود و<code>ci.yml</code> يستخدم <code>npm ci</code>.</p><p><strong>الأثر:</strong> معلومة أمنية/هندسية خاطئة في وثيقة يُفترض أنها مرجع التدقيق.</p><p><strong>التوصية:</strong> تصحيح البنود الثلاثة في نفس الإيداع، وإضافة تاريخ مراجعة أعلى كل وثيقة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-36">
+        <details><summary><span class="fid">R-36</span><span class="ftitle">plan.md قديم ولا يعكس v1.6.0</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>plan.md</code> بتاريخ 2025-11-01، ويصف «التخزين الحالي: localStorage» وقائمة وحدات قديمة (config, utils, state, editor, files, preview, ui, app) بلا storage/tabs/palette/bridge/hub.</p><p><strong>الأثر:</strong> خطة رئيسية مضلّلة لأي مساهم أو مساعد آلي يعتمد عليها.</p><p><strong>التوصية:</strong> إما تحديثها لتطابق هذا التقرير، أو تحويلها إلى «خطة تاريخية» مع رابط لخطة 2026 الحالية.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-37">
+        <details><summary><span class="fid">R-37</span><span class="ftitle">أعداد الاختبارات في README قديمة</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>README.md:76</code> يقول 53 فحص متجر بينما التشغيل الحالي 55/55؛ و<code>:77</code> يقول 50 اختبار E2E بينما <code>tools/e2e.js</code> يحتوي 59 استدعاءً؛ وسطر <code>npm test</code> لا يذكر 27 اختبار جسر أصبحت جزءًا من الأمر.</p><p><strong>الأثر:</strong> قراءة خاطئة لتغطية المشروع، وقد تُستخدم الأرقام في قرارات إصدار.</p><p><strong>التوصية:</strong> ولّد الأرقام من مخرجات الاختبار أو اذكرها بدون تحديد دقيق، وحدّثها في سكربت الإصدار.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-38">
+        <details><summary><span class="fid">R-38</span><span class="ftitle">لقطات المتجر لا تعكس واجهة 1.6.0</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>screenshots/</code> مولّدة قبل إضافة Dev Hub حسب سجل التغييرات؛ <code>manifest.json</code> يشير إليها في قائمة المتجر.</p><p><strong>الأثر:</strong> صفحة المتجر ستعرض منتجًا مختلفًا عن المنتج الحالي، وقد تخالف توقعات المراجعة أو تربك المستخدم.</p><p><strong>التوصية:</strong> أعد توليد اللقطات من النسخة الحالية (مع Hub مغلق وأخرى مفتوحة اختياريًا)، وتحقّق من الأحجام في <code>store:check</code>.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="ux" id="R-39">
+        <details><summary><span class="fid">R-39</span><span class="ftitle">اختصارات لوحة المفاتيح ثابتة وغير قابلة للتخصيص</span><span class="chip p2">P2</span><span class="chip area">تجربة المستخدم</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>extraKeys</code> في <code>js/editor.js</code> ثابتة، والمعالج العام في <code>js/ui.js</code> يثبّت Ctrl+S/P/D/O/Enter، مع تعارضات محتملة مع اختصارات المتصفح والنظام.</p><p><strong>الأثر:</strong> مستخدمو VS Code/JetBrains لا يستطيعون مطابقة عضلاتهم الذهنية، وبعض الاختصارات تتعارض مع RTL/لوحة عربية.</p><p><strong>التوصية:</strong> محرر اختصارات في الإعدادات مع كشف التعارض، وتصدير/استيراد؛ وابقَ الافتراضي قريبًا من VS Code.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="editor" id="R-40">
+        <details><summary><span class="fid">R-40</span><span class="ftitle">لا تقسيم محرر ولا minimap ولا تنسيق كود</span><span class="chip p2">P2</span><span class="chip area">المحرر</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> لا أوامر تنسيق في <code>commands.js</code>، والتخطيط يحتوي محررًا واحدًا + معاينة فقط، ولا minimap في خيارات CodeMirror.</p><p><strong>الأثر:</strong> مقارنة ملفين أو تنسيق JSON/CSS يدويًا يظل عملًا يدويًا، وهو فارق ملموس عن المحررات الحديثة.</p><p><strong>التوصية:</strong> ابدأ بتنسيق بسيط (JSON/CSS/HTML) عبر formatter محلي، ثم split أفقي/عمودي. الـminimap أولوية أدنى.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="editor" id="R-41">
+        <details><summary><span class="fid">R-41</span><span class="ftitle">لا كشف ترميز أو نهايات أسطر أو مسافات بادئة</span><span class="chip p2">P2</span><span class="chip area">المحرر</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> المحتوى يُخزّن كنص فقط، والقراءة عبر <code>FileReader</code>/<code>readText</code>، ولا واجهة لاختيار LF/CRLF أو UTF-8/غيره أو تحويل المسافات إلى tabs.</p><p><strong>الأثر:</strong> ملفات Windows تظهر بأسطر مزدوجة أو تختلط نهاياتها، والملفات غير UTF-8 قد تظهر مشوّهة بلا تفسير.</p><p><strong>التوصية:</strong> كشف EOL والمسافات وعرضهما في شريط الحالة، وأمر «تحويل إلى LF/CRLF» و«مسافات/تاب»، مع قراءة UTF-8 صريحة ورسالة خطأ واضحة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="quality" id="R-42">
+        <details><summary><span class="fid">R-42</span><span class="ftitle">لا يوجد اختبار على أجهزة حقيقية</span><span class="chip p2">P2</span><span class="chip area">الجودة</span><span class="chip eff">M</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>README</code> و<code>IMPLEMENTATION_PROGRESS</code> يصرّحان بأن Safari/iOS وAndroid WebView والوضع المثبّت لم تُختبر؛ اختبارات WebKit على Playwright ليست Safari حقيقيًا.</p><p><strong>الأثر:</strong> مخاطر سلوك لوحة المفاتيح على الجوال، والاحتفاظ بالتخزين، وسلوك التثبيت، تبقى غير معروفة.</p><p><strong>التوصية:</strong> قائمة اختبار قصيرة على iPhone/iPad/Android/Windows، مع تسجيل النتائج في <code>docs/store/</code>؛ استخدم خدمة أجهزة سحابية إن لم تتوفر أجهزة.</p></div>
+        </details>
+      </article>
+
+      <article class="finding" data-sev="p2" data-area="docs" id="R-43">
+        <details><summary><span class="fid">R-43</span><span class="ftitle">لا وسم إصدار ولا GitHub Release</span><span class="chip p2">P2</span><span class="chip area">التوثيق</span><span class="chip eff">S</span></summary>
+        <div class="fbody"><p><strong>الدليل:</strong> <code>IMPLEMENTATION_PROGRESS.md</code> يذكر «GitHub Release / tag for v1.5.0 | Not Implemented»، ولا يوجد workflow إصدار. CHANGELOG يذكر 1.6.0 لكن بلا وسم مطابق.</p><p><strong>الأثر:</strong> لا مرجع قابل للتنزيل لكل نسخة، ولا تاريخ إصدارات للتراجع، ويصعب ربط تقرير كهذا بحالة محددة.</p><p><strong>التوصية:</strong> وسم <code>v1.6.0</code> + Release مع ملاحظات CHANGELOG وملف مصدري، وأتمتة ذلك في CI عند دفع وسم.</p></div>
+        </details>
+      </article>
+    </section>
+
+    <section id="features">
+      <div class="sec-head"><span class="sec-num">6</span><h2>فجوات الميزات مقابل محرر مرجعي</h2></div>
+      <p class="sec-sub">مقارنة وظيفية مع ما يتوقعه مستخدم من محرر ويب حديث. الحالة تصف اليوم، لا الخطة.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">الميزة</th><th scope="col">الحالة</th><th scope="col">الأولوية</th><th scope="col">ملاحظة</th></tr></thead>
+          <tbody>
+            <tr><td>تحرير متعدد الملفات والتبويبات</td><td><span class="status s-yes">● موجود</span></td><td>—</td><td>12 تبويبًا، مع نقطة تعديل</td></tr>
+            <tr><td>تلوين صياغة ولغات</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>لا TS/JSX ولا لغات حديثة (R-17)</td></tr>
+            <tr><td>إكمال تلقائي</td><td><span class="status s-part">◐ جزئي</span></td><td>P2</td><td>تلميحات CM5 بلا LSP</td></tr>
+            <tr><td>طي الكود وEmmet</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>addons جاهزة على CM5</td></tr>
+            <tr><td>بحث/استبدال داخل الملف</td><td><span class="status s-yes">● موجود</span></td><td>—</td><td>Ctrl+F/H</td></tr>
+            <tr><td>بحث شامل في المشروع</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>R-18</td></tr>
+            <tr><td>معاينة حية معزولة</td><td><span class="status s-yes">● موجود</span></td><td>—</td><td>بلا شبكة عمدًا</td></tr>
+            <tr><td>معاينة بأحجام أجهزة</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>R-26</td></tr>
+            <tr><td>كونسول مع تصفية ونسخ</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>عرض ومسح فقط (R-25)</td></tr>
+            <tr><td>استيراد/تصدير ZIP</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>JSON/HTML فقط (R-19)</td></tr>
+            <tr><td>فتح ملفات النظام / سحب وإفلات</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>R-20</td></tr>
+            <tr><td>مشاريع متعددة</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>مشروع واحد (R-29)</td></tr>
+            <tr><td>سلة وتاريخ نسخ</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>R-28</td></tr>
+            <tr><td>قوالب مشاريع داخل التطبيق</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>عبر الجسر فقط (R-27)</td></tr>
+            <tr><td>طرفية حقيقية</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>Linux فقط، نصية (R-08)</td></tr>
+            <tr><td>Git / GitHub</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>عبر الجسر، GitHub غير متحقق (R-09)</td></tr>
+            <tr><td>وكلاء ذكاء اصطناعي</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>CLI محلي فقط (R-31)</td></tr>
+            <tr><td>MCP / مهارات</td><td><span class="status s-part">◐ جزئي</span></td><td>P2</td><td>سجل واختبار اتصال، بلا سوق</td></tr>
+            <tr><td>إضافات وسوق</td><td><span class="status s-part">◐ جزئي</span></td><td>P1</td><td>4 واجهات، بلا توقيع (R-16)</td></tr>
+            <tr><td>PWA وأوفلاين</td><td><span class="status s-yes">● موجود</span></td><td>—</td><td>معاينة أوفلاين مشروطة (R-02)</td></tr>
+            <tr><td>تعدد اللغات (i18n)</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>عربي فقط (R-13)</td></tr>
+            <tr><td>مزامنة وتعاون</td><td><span class="status s-no">○ غائب</span></td><td>P1</td><td>R-30</td></tr>
+            <tr><td>تصدير HTML مستقل</td><td><span class="status s-yes">● موجود</span></td><td>—</td><td>يشمل CSS/JS المحلية</td></tr>
+            <tr><td>تحرير مرئي / مصحح أخطاء</td><td><span class="status s-no">○ غائب</span></td><td>لاحقًا</td><td>خارج نطاق الخطة الحالية</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <div class="sec-head"><span class="sec-num">7</span><h2>مصفوفة الأولوية</h2></div>
+      <p class="sec-sub">أين تضع الجهد أولًا. المحور الأفقي: الجهد (S/M/L/XL)، والعمودي: الأثر على المستخدم والأعمال.</p>
+      <h3 class="vh">توزيع النتائج على أربعة أرباع</h3>
+      <div class="matrix">
+        <div class="quad q1"><h4>أثر عالٍ + جهد منخفض — افعل الآن</h4><div class="qsub">أيام إلى أسبوعين</div><p>النشر والتحقق (R-01, R-02)، قفل التبويبات (R-03)، شاشة الفشل (R-04)، إصلاح التوثيق (R-33–R-37)، فتح الملفات وسحبها (R-20)، لوحة الأوامر (R-21)، تصفية الكونسول (R-25)، أحجام المعاينة (R-26).</p></div>
+        <div class="quad q2"><h4>أثر عالٍ + جهد متوسط — خطّط له</h4><div class="qsub">أسبوعان إلى ستة</div><p>TypeScript/JSX (R-17)، البحث الشامل (R-18)، ZIP (R-19)، إدارة التبويبات (R-22)، السلة (R-28)، طرفية xterm (R-08)، حدود المشروع (R-05)، SW مولّد (R-06).</p></div>
+        <div class="quad q3"><h4>أثر متوسط + جهد منخفض — أتمتة أو تفويض</h4><div class="qsub">خلال دورة إصدار</div><p>لقطات المتجر (R-38)، أعداد الاختبارات (R-37)، وسم الإصدار (R-43)، فحص axe (R-12)، حدود الجسر (R-07)، اختصارات التطبيق (R-39)، اختصارات الشجرة (R-23)، ترميز/EOL (R-41).</p></div>
+        <div class="quad q4"><h4>أثر متوسط/عالٍ + جهد كبير — أجّل بوعي</h4><div class="qsub">بعد إغلاق الأساس</div><p>CodeMirror 6 (R-10)، وحدات ES (R-11)، مشاريع متعددة (R-29)، مزامنة/تعاون (R-30)، ذكاء اصطناعي بخادم (R-31)، معاينة بشبكة (R-32)، سوق إضافات (R-16)، i18n (R-13).</p></div>
+      </div>
+      <div class="note warn">
+        <p><b>قاعدة الحكم:</b> إذا كانت الميزة تزيد المساحة التي يثق بها المستخدم في حفظ عمله، فهي أولوية أعلى من أي ميزة جديدة — حتى لو كانت الأخيرة أكثر إثارة.</p>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="sec-head"><span class="sec-num">8</span><h2>خارطة الطريق — 90 يوم عمل</h2></div>
+      <p class="sec-sub">خمس مراحل، كل مرحلة قابلة للتسليم وحدها. لا تبدأ مرحلة قبل تحقق معايير خروج سابقتها.</p>
+
+      <div class="timeline" role="img" aria-label="خط زمني: المرحلة 0 خمسة أيام، المرحلة 1 عشرة أيام، المرحلة 2 عشرون يومًا، المرحلة 3 عشرون يومًا، المرحلة 4 خمسة وثلاثون يومًا">
+        <div>0</div><div>1</div><div>2</div><div>3</div><div>4</div>
+      </div>
+      <div class="tlegend"><span>أيام 1–5</span><span>6–15</span><span>16–35</span><span>36–55</span><span>56–90</span></div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="phase-num">0</span><h3>أساس الإطلاق والاتساق</h3><span class="dur">3–5 أيام</span></div>
+        <div class="phase-body">
+          <p class="muted" style="margin:8px 0 0">اجعل للمشروع عنوانًا حقيقيًا وحالة موثّقة، قبل أي عمل على الميزات.</p>
+          <div class="cols">
+            <div><h4>المهام</h4><ul><li>نشر جذر المستودع على مضيف يرسل الترويسات + تثبيت النطاق.</li><li>فحص حي: <code>curl -I</code> للرئيسية وSW وmanifest وsandbox وprivacy، وتسجيل النتائج.</li><li>تثبيت PWA فعليًا على Chromium، واختبار تحديث SW بين نسختين.</li><li>تصحيح README (الإصدار، جدول الميزات، أعداد الاختبارات)، وSECURITY_AUDIT/IMPLEMENTATION_PROGRESS/ADR-6.</li><li>وسم <code>v1.6.0</code> + GitHub Release؛ إضافة Dependabot و<code>npm audit</code> في CI.</li></ul></div>
+            <div class="exit"><h4>معايير الخروج</h4><ul><li>نشر تجريبي (staging) يعمل ويعرض التطبيق.</li><li>ترويسات الأمان مرصودة فعليًا (لا من ملفات الإعداد).</li><li>README والإصدار متطابقان (1.6.0).</li><li>وسم وRelease موجودان.</li><li>الإطلاق العام مؤجل حتى إغلاق R-03.</li></ul></div>
+          </div>
+          <div class="tagrow"><span class="tag">R-01</span><span class="tag">R-33</span><span class="tag">R-34</span><span class="tag">R-35</span><span class="tag">R-36</span><span class="tag">R-37</span><span class="tag">R-43</span></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="phase-num">1</span><h3>متانة البيانات والأوفلاين</h3><span class="dur">أسبوعان</span></div>
+        <div class="phase-body">
+          <p class="muted" style="margin:8px 0 0">أغلق مصادر فقدان البيانات قبل أن تزيد كمية البيانات والميزات.</p>
+          <div class="cols">
+            <div><h4>المهام</h4><ul><li>BroadcastChannel + قفل تحرير لكل ملف + نسخ تعارض، واختبار بسياقين.</li><li>Error Boundary للإقلاع مع تصدير JSON وتشخيص قابل للنسخ.</li><li>مؤشر حصة عبر <code>navigator.storage.estimate</code> + تنبيه 80% + تصدير طارئ.</li><li>تحقق المعاينة أوفلاين على المضيف الحي، وقرار مسار احتياطي واضح.</li><li>توليد إصدار SW وقائمة precache من ملفات المشروع + اختبار تغطية.</li><li>حدّ محاولات مصادقة الجسر + دوران الرمز (R-07).</li></ul></div>
+            <div class="exit"><h4>معايير الخروج</h4><ul><li>فتح تبويبين لا يفقد تعديلًا (E2E).</li><li>خطأ إقلاع مصطنع يعطي شاشة مخرج لا واجهة متجمدة.</li><li>SW جديد يُكتشف ويُطبّق، ولا أصل مفقود في precache.</li><li>المعاينة تعمل أوفلاين على المضيف المُختار أو تُعلن الحالة بوضوح.</li><li>النشر العام بعد تأكيد عدم فقدان التعديلات.</li></ul></div>
+          </div>
+          <div class="tagrow"><span class="tag">R-02</span><span class="tag">R-03</span><span class="tag">R-04</span><span class="tag">R-05</span><span class="tag">R-06</span><span class="tag">R-07</span></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="phase-num">2</span><h3>محرر من الدرجة الأولى</h3><span class="dur">4 أسابيع</span></div>
+        <div class="phase-body">
+          <p class="muted" style="margin:8px 0 0">أكبر عائد لكل ساعة: ما يجعل المحرر صالحًا للاستخدام اليومي.</p>
+          <div class="cols">
+            <div><h4>المهام</h4><ul><li>TypeScript/TSX/JSX + حزمة لغات (Bash/Dockerfile/.env/Go/Rust/Java/TOML/SCSS).</li><li>بحث شامل مع استبدال، ونتائج بالسطر والملف.</li><li>ZIP export/import بلا تبعيات، مع المسارات.</li><li>file_handlers + launchQueue + drag-drop + share_target.</li><li>لوحة أوامر fuzzy + الأوامر المفقودة + إعادة ترتيب التبويبات + F2/Delete وسحب الملفات وقائمة السياق.</li><li>إعدادات أكمل (خط، مفاتيح، تصدير)، كونسول مصفّى، أحجام معاينة، قوالب محلية، سلة/تاريخ.</li><li>folding + Emmet + تنسيق JSON/CSS/HTML + كشف EOL/الترميز.</li><li>فحص axe وتباين ألوان للوضعين داخل E2E (R-12).</li></ul></div>
+            <div class="exit"><h4>معايير الخروج</h4><ul><li>فتح مشروع TSX حقيقي وتعديله بلا أخطاء تلوين.</li><li>بحث/استبدال عبر 30 ملفًا يعمل ويظهر النتائج بالسطر.</li><li>جولة ZIP كاملة تعيد نفس الشجرة والمحتوى.</li><li>فتح ملف من النظام على Chromium مثبّت.</li><li>اختبار لوحة مفاتيح كامل للشجرة والتبويبات.</li><li>axe بلا مخالفات حرجة في الصفحة الرئيسية ولوحات الـHub.</li></ul></div>
+          </div>
+          <div class="tagrow"><span class="tag">R-12</span><span class="tag">R-17</span><span class="tag">R-18</span><span class="tag">R-19</span><span class="tag">R-20</span><span class="tag">R-21</span><span class="tag">R-22</span><span class="tag">R-23</span><span class="tag">R-24</span><span class="tag">R-25</span><span class="tag">R-26</span><span class="tag">R-27</span><span class="tag">R-28</span><span class="tag">R-39</span><span class="tag">R-40</span><span class="tag">R-41</span></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="phase-num">3</span><h3>الجسر والوكلاء</h3><span class="dur">4 أسابيع</span></div>
+        <div class="phase-body">
+          <p class="muted" style="margin:8px 0 0">اجعل ما هو موجود أصلًا موثوقًا على المنصات الثلاث، لا مجرد «يعمل عند المؤلف».</p>
+          <div class="cols">
+            <div><h4>المهام</h4><ul><li>xterm.js للطرفية + resize + ألوان + نسخ/لصق.</li><li>دعم Windows عبر ConPTY، واختبار macOS PTY.</li><li>GitHub OAuth PKCE بدل الاعتماد على رمز بيئة فقط.</li><li>فحص حي لـOpenCode وClaude Code بإصدارات مثبتة.</li><li>حصار موارد للإضافات (watchdog + تعليق) وتوقيع/مراجعة قبل أي سوق.</li></ul></div>
+            <div class="exit"><h4>معايير الخروج</h4><ul><li>جلسة طرفية تفاعلية على Linux وWindows.</li><li>إنشاء PR عبر GitHub OAuth بحساب تجريبي.</li><li>وكيل ينفّذ مهمة قراءة/تعديل ويظهر cost/usage.</li><li>إضافة تتجاوز الوقت/الذاكرة تُعلَّق تلقائيًا.</li></ul></div>
+          </div>
+          <div class="tagrow"><span class="tag">R-08</span><span class="tag">R-09</span><span class="tag">R-16</span></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="phase-num">4</span><h3>المنتج والتوزيع</h3><span class="dur">7 أسابيع</span></div>
+        <div class="phase-body">
+          <p class="muted" style="margin:8px 0 0">ما يجعل kingCode منتجًا قابلًا للنمو، لا مجرد محرر جيد.</p>
+          <div class="cols">
+            <div><h4>المهام</h4><ul><li>مشاريع متعددة + ترحيل المشروع الحالي.</li><li>i18n (عربي افتراضي + إنجليزي) وكتالوج نصوص.</li><li>CodeMirror 6 كمشروع مستقل مع بوابة E2E كاملة.</li><li>مزامنة اختيارية E2E بعد مصادقة وتشفير — أو تأجيلها صراحة.</li><li>ذكاء اصطناعي عبر خادم وسيط بمفاتيح المالك وحدود استخدام.</li><li>معاينة مع شبكة اختيارية بعد نموذج تهديد.</li><li>حزم TWA/MSIX موقعة + اختبار أجهزة + إرسال للمتاجر.</li></ul></div>
+            <div class="exit"><h4>معايير الخروج</h4><ul><li>مشروعان مستقلان يعملان معًا بلا تداخل.</li><li>واجهة إنجليزية مكتملة وقابلة للتبديل.</li><li>CM6 يمر بكل اختبارات E2E الحالية.</li><li>حزمة موقعة تُثبّت على جهاز حقيقي.</li><li>صفحة متجر بمراجعة داخلية (Internal testing).</li></ul></div>
+          </div>
+          <div class="tagrow"><span class="tag">R-10</span><span class="tag">R-11</span><span class="tag">R-13</span><span class="tag">R-14</span><span class="tag">R-15</span><span class="tag">R-29</span><span class="tag">R-30</span><span class="tag">R-31</span><span class="tag">R-32</span><span class="tag">R-38</span><span class="tag">R-42</span></div>
+        </div>
+      </div>
+      <p class="tiny muted">المدة الإجمالية 90 يوم عمل (≈18 أسبوعًا تقويميًا) لمطوّر واحد بدوام كامل. إن كانت الساعات جزئية، اضرب الجدول في المعامل المناسب ولا تبدأ مرحلتين معًا.</p>
+    </section>
+
+    <section id="quality">
+      <div class="sec-head"><span class="sec-num">9</span><h2>خطة الجودة والأمان</h2></div>
+      <p class="sec-sub">ما نضيفه لشبكة الأمان الحالية، وما لا يُقبل تمريره.</p>
+
+      <h3>الأدلة الحالية (شُغّلت في هذه المراجعة)</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">الفحص</th><th scope="col">العدد</th><th scope="col">الحالة</th><th scope="col">ما يغطيه</th></tr></thead>
+          <tbody>
+            <tr><td><code>tools/ci-smoke.js</code></td><td>19</td><td><span class="status s-yes">ناجح</span></td><td>الإصدار، CSP، عبور المسار، MIME، منع ACAO، سباكة الخادم</td></tr>
+            <tr><td><code>bridge/test</code></td><td>27</td><td><span class="status s-yes">ناجح</span></td><td>الأمان، مساحة العمل، Git، الطرفية، الوكلاء، MCP</td></tr>
+            <tr><td>وحدات النواة</td><td>32 + 12 + 8</td><td><span class="status s-yes">ناجح</span></td><td>الحالة، التخزين، السجل، بناء المعاينة، التحزيم</td></tr>
+            <tr><td><code>store-check</code></td><td>55</td><td><span class="status s-yes">ناجح</span></td><td>الmanifest، الأيقونات، اللقطات، الخصوصية، الترويسات، غياب الشبكة/الكوكيز</td></tr>
+            <tr><td>E2E</td><td>59</td><td><span class="status s-part">لم يُشغَّل هنا</span></td><td>سير العمل، الانحدارات، العزل، المسؤولية، PWA — يعمل في CI على 3 محركات</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny muted">إجمالي ما شُغّل الآن: 19 + 27 + 52 + 55 = 153 فحصًا، بلا فشل (<code>npm test</code>، Node 24.22.1).</p>
+
+      <h3>ما ينبغي إضافته</h3>
+      <div class="grid-2">
+        <div class="card flat">
+          <h4 style="margin-top:0">اختبارات جديدة</h4>
+          <ul class="small">
+            <li>E2E لتعارض التبويبين (سياقان متوازيان).</li>
+            <li>E2E لفشل الإقلاع (حجب IndexedDB/خطأ مصطنع).</li>
+            <li>E2E لـglobal search وZIP وdrag-drop وفتح ملف من النظام.</li>
+            <li>E2E للبحث/الاستبدال بعدد كبير من النتائج.</li>
+            <li>اختبار طرفية بجلسة PTY حقيقية.</li>
+            <li>اختبارات وحدة لكاتب/قارئ ZIP وللـfuzzy ranking.</li>
+          </ul>
+        </div>
+        <div class="card flat">
+          <h4 style="margin-top:0">بوابات آلية</h4>
+          <ul class="small">
+            <li><b>axe-core</b> في E2E للصفحة الرئيسية ولوحات الـHub.</li>
+            <li><b>Lighthouse CI</b>: PWA installable، أداء ≥90، وصول ≥95.</li>
+            <li><b>تغطية</b> للوحدات النقية (utils/state/storage/preview-builder).</li>
+            <li><b>npm audit</b> + Dependabot + تثبيت Actions بـSHA.</li>
+            <li><b>فحص حجم الحزمة</b>: لا يزيد عن خط الأساس +10% بلا مبرر.</li>
+            <li><b>فحص اتساق</b>: إصدار README = package.json = SW.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>بوابات القبول</h3>
+      <div class="card">
+        <div class="grid-2">
+          <div><h4 style="margin-top:0">لكل Pull Request</h4><ul class="small"><li>لا تراجع في الاختبارات، ولا حذف/تعطيل اختبار لإمرار تغيير.</li><li>ESLint نظيف + <code>npm test</code> ناجح.</li><li>تحديث CHANGELOG وإضافة اختبار للميزة الجديدة.</li><li>لا أسرار ولا مفاتيح في أي ملف مشحون.</li></ul></div>
+          <div><h4 style="margin-top:0">لكل إصدار</h4><ul class="small"><li>E2E أخضر على المحركات الثلاثة في CI.</li><li>نسخة تجريبية على المضيف الحي + فحص ترويسات.</li><li>وسم Git وRelease وملاحظات CHANGELOG.</li><li>مراجعة أمنية قصيرة للأسطح الجديدة (شبكة/مصادقة/وكلاء).</li></ul></div>
+        </div>
+      </div>
+
+      <h3>خط الأمان</h3>
+      <div class="note bad">
+        <p><b>قواعد غير قابلة للتفاوض:</b> لا <code>eval</code> ولا سكربتات مضمّنة في القشرة، لا شبكة في التطبيق خارج الجسر المحلي، لا مفاتيح في العميل، لا تضعيف CSP لإمرار ميزة، ولا تنفيذ أوامر وكيل بلا موافقة صريحة وتسجيل تدقيق.</p>
+      </div>
+      <p class="small muted">الأسطح التي تحتاج نموذج تهديد قبل التنفيذ: المعاينة مع الشبكة، المزامنة السحابية، الإضافات القابلة للتثبيت، خادم الذكاء الاصطناعي الوسيط، وفتح الملفات من النظام.</p>
+    </section>
+
+    <section id="risks">
+      <div class="sec-head"><span class="sec-num">10</span><h2>المخاطر</h2></div>
+      <p class="sec-sub">أكبر ما قد يُفشل الخطة، وكيف نخفّفه.</p>
+      <div class="tablewrap">
+        <table class="risk">
+          <thead><tr><th scope="col">الخطر</th><th scope="col">الاحتمال</th><th scope="col">الأثر</th><th scope="col">التخفيف</th></tr></thead>
+          <tbody>
+            <tr><td>تأخر المتاجر بسبب حسابات/توقيع/أجهزة</td><td><span class="chip p1">مرتفع</span></td><td><span class="chip p0">مرتفع</span></td><td>الإطلاق PWA أولًا؛ المتاجر بعد المرحلة 0؛ تجهيز الحسابات بالتوازي</td></tr>
+            <tr><td>فقدان بيانات بسبب فتح تبويبين</td><td><span class="chip p1">متوسط</span></td><td><span class="chip p0">مرتفع</span></td><td>R-03 في المرحلة 1 قبل أي زيادة في الحدود</td></tr>
+            <tr><td>تعقيد ترحيل CodeMirror 6</td><td><span class="chip p1">مرتفع</span></td><td><span class="chip p1">متوسط</span></td><td>مشروع مستقل، feature flag، بوابة E2E، لا يُبدأ قبل المرحلة 4</td></tr>
+            <tr><td>سلوك مختلف على iPhone/Android</td><td><span class="chip p1">مرتفع</span></td><td><span class="chip p1">متوسط</span></td><td>R-42: قائمة أجهزة/خدمة سحابية؛ عدم ادعاء دعم غير مختبر</td></tr>
+            <tr><td>تضخّم النطاق (AI/سوق/تعاون)</td><td><span class="chip p0">مرتفع</span></td><td><span class="chip p0">مرتفع</span></td><td>بوابات المراحل؛ لا مرحلتان معًا؛ تأجيل كل XL ما لم تُغلق الأساس</td></tr>
+            <tr><td>هشاشة الجسر (Node/PTY/المنصات)</td><td><span class="chip p1">متوسط</span></td><td><span class="chip p1">متوسط</span></td><td>حالات واضحة في الواجهة؛ اختبار Windows/macOS؛ بديل pipes موثق</td></tr>
+            <tr><td>كاش Service Worker قديم</td><td><span class="chip p2">منخفض</span></td><td><span class="chip p1">متوسط</span></td><td>R-06: توليد + اختبار تغطية + إشعار تحديث واضح</td></tr>
+            <tr><td>نقص وقت المطوّر (عمل جزئي)</td><td><span class="chip p0">مرتفع</span></td><td><span class="chip p1">متوسط</span></td><td>خارطة مرنة بالمراحل؛ إصدارات صغيرة متتابعة بدل دفعة واحدة</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="owner">
+      <div class="sec-head"><span class="sec-num">11</span><h2>ما يحتاجه المالك</h2></div>
+      <p class="sec-sub">قرارات وحسابات لا يستطيع أي وكيل/مطوّر إنجازها بدلًا عنك. هذه هي قائمة الانتظار الحقيقية للإطلاق.</p>
+      <div class="check">
+        <label><input type="checkbox"> <span><b>قرار النطاق:</b> هل الهدف PWA مثبّت فقط، أم متجر Play/Store، أم الاثنان؟ يغيّر ترتيب المراحل 0–4.</span></label>
+        <label><input type="checkbox"> <span><b>الأصل العام:</b> نطاق + استضافة تسمح بالترويسات (Vercel/Netlify/Cloudflare). الترويسات ليست اختيارية للأمان.</span></label>
+        <label><input type="checkbox"> <span><b>Android:</b> حساب Play Console، مفتاح توقيع خارج المستودع، بصمة SHA-256 بعد Play App Signing، وصورة feature graphic.</span></label>
+        <label><input type="checkbox"> <span><b>Windows:</b> Partner Center: Identity Name وPublisher (CN=…) وDisplay name كما تظهر حرفيًا.</span></label>
+        <label><input type="checkbox"> <span><b>أجهزة الاختبار:</b> iPhone/iPad، Android، Windows — أو خدمة أجهزة سحابية مدفوعة.</span></label>
+        <label><input type="checkbox"> <span><b>GitHub OAuth:</b> تطبيق OAuth مسجّل بـClient ID/Secret لإتمام PR/issues من الواجهة.</span></label>
+        <label><input type="checkbox"> <span><b>الذكاء الاصطناعي:</b> مزوّد + ميزانية + حدود استخدام، أو قرار صريح بالتأجيل.</span></label>
+        <label><input type="checkbox"> <span><b>المزامنة:</b> قرار: هل تُبنى أم تبقى خارج المنتج؟ إن بُنيت، تحتاج خادمًا ونموذج تشفير.</span></label>
+      </div>
+      <div class="note">
+        <p><b>ملاحظة:</b> لا تُكتب المفاتيح أو كلمات المرور في المستودع أو في محادثة. استخدم أسرار المضيف/المتجر، واحفظ مفاتيح التوقيع خارج المشروع.</p>
+      </div>
+    </section>
+
+    <section id="kpis">
+      <div class="sec-head"><span class="sec-num">12</span><h2>مؤشرات النجاح</h2></div>
+      <p class="sec-sub">كيف نعرف أن الخطة نجحت — أرقام قابلة للقياس، لا انطباعات.</p>
+      <div class="kpis">
+        <div class="kpi"><b>إقلاع ≤ 600ms</b><span>سطح مكتب، بارد، بلا كاش — قياس بـ<code>npm run perf</code></span></div>
+        <div class="kpi"><b>صفر أخطاء console</b><span>في 10 مسارات حرجة (فتح، حفظ، معاينة، تصدير، استيراد، تبويبات)</span></div>
+        <div class="kpi"><b>حفظ ناجح ≥ 99.9%</b><span>لا حالات <code>saveFailed</code> غير معالجة؛ كل فشل له مخرج تصدير</span></div>
+        <div class="kpi"><b>E2E ≥ 59 + 20</b><span>الحالي 59؛ عشرون اختبارًا جديدًا للميزات الحرجة الجديدة</span></div>
+        <div class="kpi"><b>Lighthouse ≥ 90</b><span>أداء، وصول ≥95، PWA installable على المضيف الحي</span></div>
+        <div class="kpi"><b>حجم أول تحميل ≤ خط الأساس +10%</b><span>لا تضخم بلا مبرر عند إضافة اللغات أو CM6</span></div>
+        <div class="kpi"><b>صفر فقدان بيانات</b><span>لا تقرير مستخدم واحد عن اختفاء تعديل بعد إغلاق/تعدد تبويبات</span></div>
+        <div class="kpi"><b>دورة إصدار ≤ أسبوعين</b><span>وسم + Release + CHANGELOG لكل إصدار</span></div>
+        <div class="kpi"><b>إصدار متجر واحد</b><span>على الأقل Internal testing لأندرويد، أو MSIX موقّع على جهاز</span></div>
+      </div>
+    </section>
+
+    <section id="appendix">
+      <div class="sec-head"><span class="sec-num">13</span><h2>الملاحق</h2></div>
+      <p class="sec-sub">أوامر التحقق، خريطة الملفات، وحدود هذه المراجعة.</p>
+
+      <h3>أوامر التحقق</h3>
+      <pre><code>npm test                 # 19 ساكن + 27 جسر + 52 وحدة + 55 متجر
+npm run test:e2e         # 59 اختبارًا في متصفح حقيقي (Chromium/Firefox/WebKit)
+npm run store:check      # جاهزية المتجر وقواعد الأمان في الأصول
+npm run perf             #Performance: الإقلاع، حجم الكتابة، الملفات الكبيرة
+npm run lint             # ESLint (يتطلب npm ci)
+npm run package:validate # مدخلات TWA/MSIX (لا يبني ولا يوقّع)
+node tools/server.js     # خادم محلي على 8123</code></pre>
+      <p class="tiny muted">تحذير: لا تُشغّل <code>test:e2e</code> قبل <code>npm ci</code> و<code>npx playwright install</code>؛ وإلا سيفشل الأمر لسبب غير متعلق بالمنتج.</p>
+
+      <h3>خريطة الملفات الحرجة</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th scope="col">المسار</th><th scope="col">المسؤولية</th><th scope="col">سبب الأهمية</th></tr></thead>
+          <tbody>
+            <tr><td><code>js/state.js</code></td><td>الحالة ومسار الكتابة الوحيد</td><td>أي ميزة ملفات جديدة يجب أن تمر من هنا</td></tr>
+            <tr><td><code>js/storage.js</code></td><td>IndexedDB + احتياطي + سجل طوارئ</td><td>مصدر الحقيقة للبيانات؛ لا تكتب حوله</td></tr>
+            <tr><td><code>js/preview.js</code> / <code>preview-builder.js</code></td><td>عزل المعاينة وبناء المستند</td><td>أي تغيير هنا يمس الأمان</td></tr>
+            <tr><td><code>js/commands.js</code> / <code>palette.js</code></td><td>سجل الأوامر والتنفيذ</td><td>نقطة إضافة كل مهمة جديدة</td></tr>
+            <tr><td><code>service-worker.js</code></td><td>الأوفلاين والتحديث</td><td>عمر الأصول والكاش</td></tr>
+            <tr><td><code>bridge/server.js</code></td><td>واجهة الجسر والأمان</td><td>السطح الأعلى خطورة</td></tr>
+            <tr><td><code>tools/e2e.js</code></td><td>شبكة الأمان السلوكية</td><td>كل ميزة تحتاج حالة هنا</td></tr>
+            <tr><td><code>docs/architecture/DECISIONS.md</code></td><td>سجلات القرارات</td><td>يجب أن يُحدّث مع كل قرار معماري</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>حدود هذه المراجعة</h3>
+      <div class="card flat">
+        <ul class="small" style="margin:0">
+          <li>مراجعة ساكنة للكود + تشغيل <code>npm test</code> فقط؛ لم تُشغّل E2E ولا ESLint ولا <code>npm audit</code> لعدم توفر التبعيات في هذه البيئة.</li>
+          <li>لا أصل عام ولا أجهزة حقيقية ولا حزم متاجر، لذلك كل ما يتعلق بها موسوم «غير متحقق» وليس «يعمل».</li>
+          <li>التقديرات الزمنية لمطوّر واحد وتحتاج معايرة بعد أول أسبوعين.</li>
+          <li>لم تُجرّب استعادة النسخ الاحتياطية، ولا سيناريو قرص ممتلئ، ولا مشروع بـ300 ملف بعد.</li>
+        </ul>
+      </div>
+
+      <h3>سجل هذا التقرير</h3>
+      <p class="small muted" style="margin-bottom:0">الإصدار 1.0 — 8 ديسمبر 2026. أُعدّ بعد فحص المصدر وتشغيل <code>npm test</code> (153/153). أي تغيير في الكود بعد هذا التاريخ قد يغيّر بعض النتائج؛ أعد تشغيل الفحوص قبل الاعتماد.</p>
+    </section>
+
+    <footer class="footer">
+      <span>kingCode IDE — مراجعة شاملة وخارطة طريق · 8 ديسمبر 2026</span>
+      <span>أُعدّت بقراءة المصدر وتشغيل <code>npm test</code> · جميع الأدلة داخل المستودع</span>
+    </footer>
+  </main>
+</div>
+
+<button class="to-top" type="button" aria-label="العودة إلى الأعلى">↑</button>
+
+<script>
+(function(){
+  var findings = Array.prototype.slice.call(document.querySelectorAll('.finding'));
+  var sevButtons = Array.prototype.slice.call(document.querySelectorAll('[data-sev-filter]'));
+  var areaSelect = document.querySelector('#areaFilter');
+  var search = document.querySelector('#findInput');
+  var countEl = document.querySelector('#visibleCount');
+  var emptyEl = document.querySelector('#emptyState');
+  var currentSev = 'all';
+
+  function norm(s){ return (s || '').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه'); }
+
+  function apply(){
+    var q = norm(search ? search.value.trim() : '');
+    var area = areaSelect ? areaSelect.value : 'all';
+    var shown = 0;
+    findings.forEach(function(f){
+      var okSev = currentSev === 'all' || f.getAttribute('data-sev') === currentSev;
+      var okArea = area === 'all' || f.getAttribute('data-area') === area;
+      var okText = !q || norm(f.textContent).indexOf(q) !== -1;
+      var ok = okSev && okArea && okText;
+      f.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (countEl) countEl.textContent = shown + ' / ' + findings.length;
+    if (emptyEl) emptyEl.style.display = shown ? 'none' : 'block';
+  }
+
+  sevButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      currentSev = b.getAttribute('data-sev-filter');
+      sevButtons.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
+  });
+  if (search) search.addEventListener('input', apply);
+  if (areaSelect) areaSelect.addEventListener('change', apply);
+
+  var expandBtn = document.querySelector('#expandAll');
+  if (expandBtn) expandBtn.addEventListener('click', function(){
+    var open = expandBtn.getAttribute('data-open') !== 'true';
+    document.querySelectorAll('.finding details').forEach(function(d){ d.open = open; });
+    expandBtn.setAttribute('data-open', String(open));
+    expandBtn.textContent = open ? 'طيّ الكل' : 'توسيع الكل';
+  });
+
+  var printBtn = document.querySelector('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', function(){ window.print(); });
+
+  var nFind = document.querySelectorAll('.finding').length;
+  var nP0 = document.querySelectorAll('.finding[data-sev="p0"]').length;
+  document.querySelectorAll('[data-count="findings"]').forEach(function(el){ el.textContent = nFind; });
+  document.querySelectorAll('[data-count="p0"]').forEach(function(el){ el.textContent = nP0; });
+
+  var progress = document.querySelector('#progress');
+  var toTop = document.querySelector('.to-top');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    if (progress) progress.style.width = p + '%';
+    if (toTop) toTop.classList.toggle('show', (h.scrollTop || 0) > 700);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.finding details').forEach(function(d){ d.open = true; });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
