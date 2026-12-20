@@ -66,6 +66,11 @@ const assets = [...sw.matchAll(/^ {2}'([^']+)'/gm)].map(x => x[1]);
 rec('every precached asset exists on disk', assets.filter(a => a !== './' && !exists(a)).length === 0, assets.filter(a => a !== './' && !exists(a)).join(','));
 rec('precache includes the offline essentials', ['index.html', 'manifest.json', 'sandbox.html', 'privacy.html', 'js/app.js', 'css/main.css'].every(a => assets.includes(a)));
 
+/* ---------- version consistency ---------- */
+const pkg = JSON.parse(read('package.json'));
+const swVer = /const VERSION = 'kingcode-v([^']*)';/.exec(sw);
+rec('service worker VERSION matches package.json version', !!swVer && swVer[1] === pkg.version, 'sw ' + (swVer ? swVer[1] : 'not found') + ' vs pkg ' + pkg.version);
+
 /* ---------- privacy ---------- */
 rec('privacy.html exists', exists('privacy.html'));
 if (exists('privacy.html')) {

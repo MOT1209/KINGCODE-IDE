@@ -49,18 +49,24 @@ function createBridge(opts = {}) {
     return { send: o => { if (!res.writableEnded) res.write(JSON.stringify(o) + '\n'); }, end: () => { if (!res.writableEnded) res.end(); }, onClose: fn => res.on('close', fn) };
   };
 
+  /* عدد المحاولات الفاشلة المتتالية — يُصفَّر عند أول نجاح */
+  let authFailures = 0;
   const authOk = req => {
     const h = req.headers.authorization || '';
     const given = Buffer.from(h.startsWith('Bearer ') ? h.slice(7) : '');
     const want = Buffer.from(token);
-    return given.length === want.length && crypto.timingSafeEqual(given, want);
+    const ok = given.length === want.length && crypto.timingSafeEqual(given, want);
+    authFailures = ok ? 0 : authFailures + 1;
+    return ok;
   };
+
+  const STREAMED = Symbol('streamed');
 
   /* route table: [method, regex, handler(ctx)] — ctx = { req, res, body, query, params, cors } */
   const routes = [];
   const R = (m, p, h, { auth = true } = {}) => routes.push({ m, re: new RegExp('^' + p.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), h, auth });
 
-  R('GET', '/v1/health', () => ({ ok: true, name: 'kingcode-bridge', version: VERSION }), { auth: false });
+  R('GET', '/v1/health', () => ({ ok: true, name: 'kingcode-bridge' }), { auth: false });
   R('GET', '/v1/info', async () => ({
     version: VERSION, platform: process.platform, node: process.version, workspace: ws.root,
     git: await git.version().catch(() => null), terminal: terms.capabilities(), agents: await agents.detect(),
@@ -159,8 +165,6 @@ function createBridge(opts = {}) {
   R('GET', '/v1/templates', () => ({ templates: templates.list() }));
   R('POST', '/v1/templates/apply', ({ body }) => templates.apply(ws, vid(body.id, 'id'), typeof body.dir === 'string' ? body.dir : '', body.name));
 
-  const STREAMED = Symbol('streamed');
-
   const server = http.createServer(async (req, res) => {
     let cors = {};
     try {
@@ -175,7 +179,11 @@ function createBridge(opts = {}) {
       const url = new URL(req.url, 'http://x');
       const route = routes.map(r => ({ r, m: r.re.exec(url.pathname) })).find(x => x.m && x.r.m === req.method);
       if (!route) throw new HttpError(404, 'not found', 'not_found');
-      if (route.r.auth && !authOk(req)) throw new HttpError(401, 'missing or invalid token', 'unauthorized');
+      if (route.r.auth) {
+        /* تأخير بسيط بعد محاولات فاشلة متكررة — يحدّ من تخمين التوكن حتى على الحلقة المحلية */
+        if (authFailures >= 10) await new Promise(r => setTimeout(r, Math.min(2000, (authFailures - 9) * 100)));
+        if (!authOk(req)) throw new HttpError(401, 'missing or invalid token', 'unauthorized');
+      }
       const query = Object.fromEntries(url.searchParams);
       const params = {}; for (const [k, v] of Object.entries(route.m.groups || {})) { try { params[k] = decodeURIComponent(v); } catch { throw new HttpError(400, 'bad URL encoding', 'bad_input'); } }
       const body = ['POST', 'PUT', 'DELETE'].includes(req.method) ? await readBody(req) : {};

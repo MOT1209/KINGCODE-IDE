@@ -4,6 +4,8 @@
  * ========================================================= */
 'use strict';
 
+/* ملاحظة: يجب أن يطابق هذا الإصدار حقل version في package.json —
+   tools/store-check.js يتحقق من التطابق في CI حتى لا يبقى الكاش قديمًا بالنسيان. */
 const VERSION = 'kingcode-v1.6.0';
 const CACHE_PREFIX = 'kingcode-cache-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
@@ -120,7 +122,8 @@ self.addEventListener('activate', event => {
 function backgroundUpdate(request, cache) {
   return fetch(request)
     .then(res => {
-      if (res && res.status === 200) {
+      /* same-origin فقط (basic): استجابات cors/opaque لا تدخل الكاش */
+      if (res && res.status === 200 && res.type === 'basic') {
         return cache.put(request, res.clone());
       }
     })
