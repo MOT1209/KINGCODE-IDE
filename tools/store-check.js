@@ -49,7 +49,7 @@ if (m) {
   rec('screenshots cover both form factors (wide + narrow)', shots.some(s => s.form_factor === 'wide') && shots.some(s => s.form_factor === 'narrow'));
   for (const s of shots) {
     const ok = exists(s.src); const dim = ok ? pngSize(s.src) : null;
-    rec('screenshot exists with the declared size: ' + s.src, ok && dim === i.sizes, 'declared ' + s.sizes + ', actual ' + dim);
+    rec('screenshot exists with the declared size: ' + s.src, ok && dim === s.sizes, 'declared ' + s.sizes + ', actual ' + dim);
   }
   rec('narrow screenshots are 9:16 (Play requirement to verify: 16:9 or 9:16)', shots.filter(s => s.form_factor === 'narrow').every(s => { const [w, h] = s.sizes.split('x').map(Number); return Math.abs(w / h - 9 / 16) < 0.01; }));
 
