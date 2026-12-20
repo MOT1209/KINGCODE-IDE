@@ -11,7 +11,7 @@ const MAX_FILE = 5 * 1024 * 1024;
 const IGNORED = new Set(['.git', 'node_modules', '.kingcode']);
 
 class Workspace {
-  constructor() { this.root = null; this.trashSeq = 0; this.undoStack = []; }
+  constructor() { this.root = null; this.trashSeq = 0; this.undoStack = []; this.UNDO_LIMIT = 50; this.TRASH_MAX_AGE_MS = 7 * 24 * 3600 * 1000; }
 
   async open(dir, { allowedRoots } = {}) {
     if (typeof dir !== 'string' || !dir || dir.includes('\0')) throw new HttpError(400, 'invalid workspace path');
@@ -22,6 +22,7 @@ class Workspace {
       throw new HttpError(403, 'workspace is outside the allowed roots', 'forbidden');
     }
     this.root = abs; this.undoStack = [];
+    await this.purgeTrash().catch(() => { /* best effort */ });
     audit.log('workspace.open', { root: abs });
     return { root: abs };
   }
@@ -100,7 +101,7 @@ class Workspace {
     if (await fsp.lstat(b).then(() => true, () => false)) throw new HttpError(409, 'destination exists', 'exists');
     await fsp.mkdir(path.dirname(b), { recursive: true });
     await fsp.rename(a, b);
-    this.undoStack.push({ kind: 'rename', from: this.rel(a), to: this.rel(b) });
+    this._remember({ kind: 'rename', from: this.rel(a), to: this.rel(b) });
     return { from: this.rel(a), to: this.rel(b) };
   }
 
@@ -112,9 +113,30 @@ class Workspace {
     await fsp.mkdir(slot, { recursive: true });
     const dest = path.join(slot, path.basename(abs));
     await fsp.rename(abs, dest);
-    this.undoStack.push({ kind: 'delete', from: this.rel(abs), trash: dest });
+    this._remember({ kind: 'delete', from: this.rel(abs), trash: dest });
     audit.log('fs.delete', { path: this.rel(abs) });
     return { path: this.rel(abs), undoable: true };
+  }
+
+  /** سجل عملية undo مع سقف للذاكرة — الأقدم يُهمَل */
+  _remember(op) { this.undoStack.push(op); if (this.undoStack.length > this.UNDO_LIMIT) this.undoStack.shift(); }
+
+  /** نظّف من .kingcode/trash ما تجاوز عمره TRASH_MAX_AGE_MS (تُستدعى عند فتح مساحة العمل). */
+  async purgeTrash({ maxAgeMs } = {}) {
+    const root = this.need();
+    const trashDir = path.join(root, '.kingcode', 'trash');
+    let slots;
+    try { slots = await fsp.readdir(trashDir); } catch { return { purged: 0 }; }
+    const cutoff = Date.now() - (maxAgeMs || this.TRASH_MAX_AGE_MS);
+    let purged = 0;
+    for (const slot of slots) {
+      const ts = parseInt(String(slot).split('-')[0], 10);
+      if (!Number.isFinite(ts) || ts >= cutoff) continue;
+      await fsp.rm(path.join(trashDir, slot), { recursive: true, force: true }).catch(() => { /* best effort */ });
+      purged++;
+    }
+    if (purged) audit.log('fs.trash.purge', { count: purged });
+    return { purged };
   }
 
   async undo() {

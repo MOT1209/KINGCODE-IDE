@@ -49,7 +49,7 @@ if (m) {
   rec('screenshots cover both form factors (wide + narrow)', shots.some(s => s.form_factor === 'wide') && shots.some(s => s.form_factor === 'narrow'));
   for (const s of shots) {
     const ok = exists(s.src); const dim = ok ? pngSize(s.src) : null;
-    rec('screenshot exists with the declared size: ' + s.src, ok && dim === s.sizes, 'declared ' + s.sizes + ', actual ' + dim);
+    rec('screenshot exists with the declared size: ' + s.src, ok && dim === i.sizes, 'declared ' + s.sizes + ', actual ' + dim);
   }
   rec('narrow screenshots are 9:16 (Play requirement to verify: 16:9 or 9:16)', shots.filter(s => s.form_factor === 'narrow').every(s => { const [w, h] = s.sizes.split('x').map(Number); return Math.abs(w / h - 9 / 16) < 0.01; }));
 
@@ -65,6 +65,11 @@ rec('service worker is registered by the app', /serviceWorker\.register\('\.\/se
 const assets = [...sw.matchAll(/^ {2}'([^']+)'/gm)].map(x => x[1]);
 rec('every precached asset exists on disk', assets.filter(a => a !== './' && !exists(a)).length === 0, assets.filter(a => a !== './' && !exists(a)).join(','));
 rec('precache includes the offline essentials', ['index.html', 'manifest.json', 'sandbox.html', 'privacy.html', 'js/app.js', 'css/main.css'].every(a => assets.includes(a)));
+
+/* ---------- version consistency ---------- */
+const pkg = JSON.parse(read('package.json'));
+const swVer = /const VERSION = 'kingcode-v([^']*)';/.exec(sw);
+rec('service worker VERSION matches package.json version', !!swVer && swVer[1] === pkg.version, 'sw ' + (swVer ? swVer[1] : 'not found') + ' vs pkg ' + pkg.version);
 
 /* ---------- privacy ---------- */
 rec('privacy.html exists', exists('privacy.html'));
